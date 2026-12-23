@@ -99,8 +99,10 @@ button { color: inherit; }
 .page-heading { margin: 0 0 26px; }
 .page-heading .eyebrow { margin: 0 0 5px; font-size: 13px; }
 .page-heading h1 { margin: 0; font: 400 clamp(34px, 7vw, 54px)/1.08 var(--display); }
+.volunteer-page .page-heading h1 { overflow-wrap: anywhere; }
 .page-heading p { max-width: 680px; margin: 12px 0 0; color: var(--muted); font-size: 17px; line-height: 1.55; }
 .section-heading { display: flex; gap: 16px; align-items: center; margin: 34px 0 14px; }
+#kurser > .section-heading:first-child { margin-top: 0; }
 .section-heading h2 { flex: 0 0 auto; margin: 0; color: var(--gold-light); font: 700 15px var(--condensed); letter-spacing: 2px; text-transform: uppercase; }
 .section-heading::after { height: 1px; flex: 1; background: var(--line); content: ""; }
 .course-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -215,11 +217,28 @@ dialog::backdrop { background: rgb(0 0 0 / 72%); backdrop-filter: blur(3px); }
 dialog h2 { margin: 0 0 9px; font: 400 29px/1.1 var(--display); }
 dialog p { color: #c1c6b5; line-height: 1.5; }
 dialog .button { margin-top: 10px; }
+#cabcde-dialog { padding: 0; overflow-y: auto; background-color: var(--night); background-image: repeating-linear-gradient(0deg, rgb(255 255 255 / 1.4%) 0 1px, transparent 1px 5px); }
+.cabcde-game-header { grid-template-columns: 52px minmax(0, 1fr) 64px; padding: 12px 20px; }
+.cabcde-header-progress { color: var(--gold-light); font: 700 12px var(--condensed); letter-spacing: 1px; text-align: center; }
+.cabcde-content { padding: 20px 26px 26px; }
+.cabcde-content > .eyebrow { margin: 0 0 8px; }
+.cabcde-content > p:not(.eyebrow) { margin: 0 0 18px; }
+.cabcde-progress { margin: 14px 0 6px; color: var(--gold-light); font: 700 13px var(--condensed); letter-spacing: 1.5px; text-transform: uppercase; }
+.cabcde-prompt { margin: 0 0 14px; font: 700 20px/1.2 var(--body); }
+.cabcde-prompt span { color: var(--gold); }
+.cabcde-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cabcde-answers .button { width: 100%; min-height: 48px; margin: 0; white-space: normal; }
+.cabcde-feedback { min-height: 24px; margin: 12px 0 0; font-weight: 700; }
+.cabcde-feedback.is-correct { color: #a9d788; }
+.cabcde-feedback.is-incorrect { color: #e7a08a; }
 :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
 
 @media (max-width: 760px) {
   .site-header { grid-template-columns: 46px minmax(0, 1fr) auto; gap: 10px; min-height: 72px; padding: 10px 16px; }
   .intro-header { min-height: 54px; padding: 14px 16px; }
+  #cabcde-dialog[open] { position: fixed; inset: 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; }
+  .cabcde-game-header { grid-template-columns: 46px minmax(0, 1fr) 46px; gap: 10px; padding: 10px 16px; }
+  .cabcde-content { padding: 20px 16px calc(24px + env(safe-area-inset-bottom)); }
   .icon-button, .home-button { width: 46px; height: 46px; }
   .header-link { padding: 8px; font-size: 12px; }
   .brand strong { font-size: 18px; }
@@ -244,6 +263,7 @@ dialog .button { margin-top: 10px; }
   .page-heading h1 { font-size: 35px; }
   .mode-grid { grid-template-columns: 1fr; }
   .mode-card { min-height: 160px; }
+  .cabcde-answers { grid-template-columns: 1fr; }
   .setting-row { padding: 15px; }
   .setting-row label, .setting-title { font-size: 16px; }
   .setting-description { max-width: 220px; }

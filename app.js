@@ -19,6 +19,27 @@ const games = [
   { title: "Hygien", detail: "Repetera rutiner för personlig hygien och kökshygien.", number: "GRUNDKUNSKAP" }
 ];
 
+const cabcdeSteps = [
+  { letter: "C", meaning: "Catastrophic hemorrhage" },
+  { letter: "A", meaning: "Airways" },
+  { letter: "B", meaning: "Breathing" },
+  { letter: "C", meaning: "Circulation" },
+  { letter: "D", meaning: "Disability" },
+  { letter: "E", meaning: "Exposure" }
+];
+
+const volunteerGames = [
+  { title: "CABCDE", category: "Sjukvård" },
+  { title: "7S", category: "Spaning" },
+  { title: "8F", category: "Strid" },
+  { title: "OBSLÖSA", category: "Strid" },
+  { title: "SOLO", category: "Spaning" },
+  { title: "Vapensäkerhet", category: "Vapenutbildning" },
+  { title: "Automatkarbin 4", category: "Vapenutbildning" },
+  { title: "Pistol 88", category: "Vapenutbildning" },
+  { title: "Folkrätt", category: "Försvarsupplysning" }
+];
+
 const pages = {
   home: { title: "FÄLTKOCK", kicker: "PLUGGHJÄLP · LÄGET" },
   menu: { title: "VÄLJ UTBILDNING", kicker: "FÄLTKOCK" },
@@ -160,6 +181,47 @@ function gkPage() {
   </main>`;
 }
 
+function volunteerPage() {
+  const cards = volunteerGames.map((game, index) => {
+    const gameButton = game.title === "CABCDE"
+      ? `<button class="button secondary small" type="button" data-cabcde>Öppna spelläge <span aria-hidden="true">→</span></button>`
+      : `<button class="button secondary small" type="button" data-mode="${escapeHtml(game.title)}">Öppna spelläge <span aria-hidden="true">→</span></button>`;
+    return `<article class="mode-card">
+    <span class="mode-number">${String(index + 1).padStart(2, "0")} &nbsp;·&nbsp; ${game.category}</span>
+    <h3>${game.title}</h3>
+    <p>Övningsmaterial inväntar frågor och facit.</p>
+    ${gameButton}
+  </article>`;
+  }).join("");
+  return `<main class="shell volunteer-page">
+    <div class="page-heading"><p class="eyebrow">Del 1 · Frivilligutbildning</p><h1>Grundläggande soldatutbildning för frivilliga</h1><p>Välj ett område att repetera.</p></div>
+    ${profileStrip()}
+    <div class="section-heading"><h2>Spellägen</h2></div>
+    <section class="mode-grid" aria-label="Spellägen">${cards}</section>
+    <p class="notice">Spellägena är förberedda. Frågor, svar och poängsättning läggs till när kursmaterialet har skickats in.</p>
+    <dialog id="mode-dialog" aria-labelledby="dialog-title">
+      <p class="eyebrow">Övningsmaterial saknas</p><h2 id="dialog-title"></h2>
+      <p>Det här spelläget väntar på frågor och facit. Inga poäng delas ut innan innehållet är på plats.</p>
+      <button class="button" type="button" data-close>Stäng</button>
+    </dialog>
+    <dialog id="cabcde-dialog" aria-labelledby="cabcde-title">
+      <header class="site-header cabcde-game-header">
+        <button class="icon-button" type="button" data-close-cabcde aria-label="Avsluta CABCDE-spelet">‹</button>
+        <div class="brand">
+          <span class="brand-kicker">DEL 1 · SJUKVÅRD</span>
+          <strong id="cabcde-title">CABCDE</strong>
+        </div>
+        <span class="cabcde-header-progress" id="cabcde-header-progress" aria-live="polite">STEG 1/6</span>
+      </header>
+      <div class="cabcde-content">
+        <p class="eyebrow">Sjukvård · Ramsa</p>
+        <p>Välj rätt betydelse för varje bokstav i ordning.</p>
+        <div id="cabcde-game"></div>
+      </div>
+    </dialog>
+  </main>`;
+}
+
 function otherCoursePage(courseTitle, courseKicker, description) {
   return `<main class="shell">
     <div class="page-heading"><p class="eyebrow">${courseKicker}</p><h1>${courseTitle}</h1><p>${description}</p></div>
@@ -194,7 +256,7 @@ function settingsPage() {
         <section class="panel" style="margin-top: 18px" aria-labelledby="prefs-heading">
           <div class="panel-heading"><h2 id="prefs-heading">Preferenser</h2><p>Valen sparas lokalt i webbläsaren.</p></div>
           <div class="setting-row"><div><label for="simple-mode">Enkel inlärning</label><span class="setting-description">Korta avsnitt och enklare frågor.</span></div><label class="switch"><input id="simple-mode" type="checkbox" data-setting="simpleMode" ${checked("simpleMode")}><span></span></label></div>
-          <div class="setting-row"><div><label for="sound">Ljud</label><span class="setting-description">Ljudinställning för framtida övningar.</span></div><label class="switch"><input id="sound" type="checkbox" data-setting="sound" ${checked("sound", true)}><span></span></label></div>
+          <div class="setting-row"><div><label for="sound">Knappljud</label><span class="setting-description">Kort ljud vid tryck på knappar och kurskort.</span></div><label class="switch"><input id="sound" type="checkbox" data-setting="sound" ${checked("sound", true)}><span></span></label></div>
           <div class="setting-row"><div><label for="volume">Volym</label><span class="setting-description">Allt ljud i appen.</span></div><input class="range-control" id="volume" type="range" min="0" max="100" value="${volume}" data-setting="volume" aria-label="Volym"></div>
           <div class="setting-row"><div><label for="music">Musik i spelen</label><span class="setting-description">Musik är avstängd tills spelinnehåll finns.</span></div><label class="switch"><input id="music" type="checkbox" data-setting="music" ${checked("music")}><span></span></label></div>
           <div class="setting-row"><div><label for="music-volume">Musikvolym</label><span class="setting-description">Volymnivå för spelmusik.</span></div><input class="range-control" id="music-volume" type="range" min="0" max="100" value="${musicVolume}" data-setting="musicVolume" aria-label="Musikvolym"></div>
@@ -214,7 +276,7 @@ const pageContent = {
   menu: menuPage,
   gk: gkPage,
   winter: () => otherCoursePage("Vinterutbildning fältkock", "Del 3 · Vinterutbildning", "Fältkock i vinterförhållanden."),
-  volunteer: () => otherCoursePage("Grundläggande soldatutbildning för frivilliga", "Del 1 · Frivilligutbildning", "Kursyta för grundläggande soldatutbildning."),
+  volunteer: volunteerPage,
   homeguard: () => otherCoursePage("Hemvärnets introduktionsutbildning", "Del 4 · Hemvärnet", "Kursyta för Hemvärnets introduktionsutbildning."),
   settings: settingsPage
 };
@@ -236,6 +298,76 @@ document.querySelectorAll("[data-mode]").forEach((button) => {
 
 document.querySelector("[data-close]")?.addEventListener("click", () => document.querySelector("#mode-dialog").close());
 
+let cabcdeQuestion = 0;
+let cabcdeScore = 0;
+let cabcdeAnswered = false;
+
+function renderCabcdeQuestion() {
+  const game = document.querySelector("#cabcde-game");
+  if (!game) return;
+
+  if (cabcdeQuestion >= cabcdeSteps.length) {
+    document.querySelector("#cabcde-header-progress").textContent = "KLART";
+    game.innerHTML = `<p class="eyebrow">Klart</p><h3 class="cabcde-prompt">${cabcdeScore} av ${cabcdeSteps.length} rätt</h3><button class="button small" type="button" data-cabcde-restart>Spela igen</button>`;
+    return;
+  }
+
+  const step = cabcdeSteps[cabcdeQuestion];
+  document.querySelector("#cabcde-header-progress").textContent = `STEG ${cabcdeQuestion + 1}/${cabcdeSteps.length}`;
+  const answers = cabcdeSteps.map((answer, index) => `<button class="button secondary small" type="button" data-cabcde-answer="${index}">${escapeHtml(answer.meaning)}</button>`).join("");
+  game.innerHTML = `<h3 class="cabcde-prompt">Vad står <span>${step.letter}</span> för?</h3>
+    <div class="cabcde-answers">${answers}</div>
+    <p class="cabcde-feedback" role="status" aria-live="polite"></p>`;
+}
+
+document.querySelector("[data-cabcde]")?.addEventListener("click", () => {
+  cabcdeQuestion = 0;
+  cabcdeScore = 0;
+  cabcdeAnswered = false;
+  renderCabcdeQuestion();
+  document.querySelector("#cabcde-dialog").showModal();
+});
+
+document.querySelector("[data-close-cabcde]")?.addEventListener("click", () => document.querySelector("#cabcde-dialog").close());
+
+document.querySelector("#cabcde-game")?.addEventListener("click", (event) => {
+  const answerButton = event.target.closest("[data-cabcde-answer]");
+  if (answerButton && !cabcdeAnswered) {
+    const correct = Number(answerButton.dataset.cabcdeAnswer) === cabcdeQuestion;
+    cabcdeAnswered = true;
+    if (correct) cabcdeScore++;
+    playCabcdeFeedback(correct);
+
+    document.querySelectorAll("[data-cabcde-answer]").forEach((button) => { button.disabled = true; });
+    const feedback = document.querySelector(".cabcde-feedback");
+    feedback.textContent = correct
+      ? "Rätt."
+      : `Inte riktigt. Rätt svar: ${cabcdeSteps[cabcdeQuestion].meaning}.`;
+    feedback.classList.add(correct ? "is-correct" : "is-incorrect");
+
+    const nextButton = document.createElement("button");
+    nextButton.className = "button small";
+    nextButton.type = "button";
+    nextButton.dataset.cabcdeNext = "";
+    nextButton.textContent = cabcdeQuestion === cabcdeSteps.length - 1 ? "Visa resultat" : "Nästa";
+    feedback.after(nextButton);
+    return;
+  }
+
+  if (event.target.closest("[data-cabcde-next]")) {
+    cabcdeQuestion++;
+    cabcdeAnswered = false;
+    renderCabcdeQuestion();
+  }
+
+  if (event.target.closest("[data-cabcde-restart]")) {
+    cabcdeQuestion = 0;
+    cabcdeScore = 0;
+    cabcdeAnswered = false;
+    renderCabcdeQuestion();
+  }
+});
+
 function saveSettings() {
   try {
     localStorage.setItem("faltkock-settings", JSON.stringify(storedSettings));
@@ -254,4 +386,101 @@ document.querySelectorAll("[data-setting]").forEach((control) => {
     storedSettings[control.dataset.setting] = control.type === "checkbox" ? control.checked : Number(control.value);
     saveSettings();
   });
+});
+
+let buttonAudioContext;
+
+function playButtonSound() {
+  if (storedSettings.sound === false) return;
+  const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextConstructor) return;
+
+  const volume = (Number.isFinite(storedSettings.volume) ? storedSettings.volume : 60) / 100;
+  if (volume <= 0) return;
+
+  if (!buttonAudioContext || buttonAudioContext.state === "closed") {
+    buttonAudioContext = new AudioContextConstructor();
+  }
+
+  const context = buttonAudioContext;
+  const playTone = () => {
+    if (context.state !== "running") return;
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    const start = context.currentTime;
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(720, start);
+    oscillator.frequency.exponentialRampToValueAtTime(520, start + 0.045);
+    gain.gain.setValueAtTime(0.07 * volume, start);
+    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.055);
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+    oscillator.start(start);
+    oscillator.stop(start + 0.06);
+  };
+
+  const playWhenRunning = () => {
+    if (context.state === "running") playTone();
+    else if (context.state !== "closed") context.addEventListener("statechange", playWhenRunning, { once: true });
+  };
+
+  if (context.state === "running") playTone();
+  else context.resume().then(playWhenRunning).catch(() => {});
+}
+
+function playCabcdeFeedback(correct) {
+  if (storedSettings.sound === false) return;
+  const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextConstructor) return;
+
+  const volume = (Number.isFinite(storedSettings.volume) ? storedSettings.volume : 60) / 100;
+  if (volume <= 0) return;
+
+  if (!buttonAudioContext || buttonAudioContext.state === "closed") {
+    buttonAudioContext = new AudioContextConstructor();
+  }
+
+  const context = buttonAudioContext;
+  const playTones = () => {
+    if (context.state !== "running") return;
+
+    const frequencies = correct ? [660, 880] : [330, 247];
+    frequencies.forEach((frequency, index) => {
+      const start = context.currentTime + index * 0.1;
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency, start);
+      gain.gain.setValueAtTime(0.07 * volume, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.075);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start(start);
+      oscillator.stop(start + 0.08);
+    });
+  };
+
+  const playWhenRunning = () => {
+    if (context.state === "running") playTones();
+    else if (context.state !== "closed") context.addEventListener("statechange", playWhenRunning, { once: true });
+  };
+
+  if (context.state === "running") playTones();
+  else context.resume().then(playWhenRunning).catch(() => {});
+}
+
+const buttonSoundSelector = "button, a[href], [role=\"button\"], input[type=\"button\"], input[type=\"submit\"], input[type=\"checkbox\"], input[type=\"radio\"], input[type=\"range\"], select, summary";
+
+function isButtonSoundTarget(target) {
+  return target instanceof Element && target.closest(buttonSoundSelector);
+}
+
+document.addEventListener("pointerdown", (event) => {
+  if (event.button !== 0 || !isButtonSoundTarget(event.target)) return;
+  playButtonSound();
+});
+
+document.addEventListener("click", (event) => {
+  if (event.detail !== 0 || !isButtonSoundTarget(event.target)) return;
+  playButtonSound();
 });
