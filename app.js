@@ -467,15 +467,35 @@ function renderCabcdeQuestion() {
   const game = document.querySelector("#cabcde-game");
   if (!game) return;
 
-  if (cabcdeQuestion >= cabcdeSteps.length) {
+if (cabcdeQuestion >= cabcdeSteps.length) {
     document.querySelector("#cabcde-header-progress").textContent = "KLART";
+
     const perfectBonus = cabcdeScore === cabcdeSteps.length
       ? awardXp(perfectRoundBonusXp, `volunteer-cabcde:${cabcdeAttemptId}:perfect`)
       : 0;
-    const bonusMessage = perfectBonus ? `<p class="cabcde-feedback is-correct">Perfekt runda! +${perfectBonus} XP bonus.</p>` : "";
-    game.innerHTML = `<p class="eyebrow">Klart</p><h3 class="cabcde-prompt">${cabcdeScore} av ${cabcdeSteps.length} rätt</h3>${bonusMessage}<button class="button small" type="button" data-cabcde-restart>Spela igen</button>`;
+
+    const bonusMessage = perfectBonus
+      ? `<p class="cabcde-feedback is-correct">Perfekt runda! +${perfectBonus} XP bonus.</p>`
+      : "";
+
+    game.innerHTML = `
+      <p class="eyebrow">Klart</p>
+      <h3 class="cabcde-prompt">${cabcdeScore} av ${cabcdeSteps.length} rätt</h3>
+      ${bonusMessage}
+      <button class="button small" id="cabcde-play-again">Spela igen</button>
+      <a class="button small" href="meny.html">Gå tillbaka till menyn</a>
+    `;
+
+    document.querySelector("#cabcde-play-again").addEventListener("click", () => {
+      cabcdeQuestion = 0;
+      cabcdeScore = 0;
+      cabcdeAttemptId = crypto.randomUUID();
+
+      renderCabcdeQuestion();
+    });
+
     return;
-  }
+}
 
   const step = cabcdeSteps[cabcdeQuestion];
   document.querySelector("#cabcde-header-progress").textContent = `STEG ${cabcdeQuestion + 1}/${cabcdeSteps.length}`;
