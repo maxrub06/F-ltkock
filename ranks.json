@@ -1,0 +1,30 @@
+{
+  "startingRank": "Menig 1",
+  "correctAnswerXp": 10,
+  "perfectRoundBonusXp": 40,
+  "ranks": [
+    { "name": "Menig ", "xp": 0, "mark": "01", "image": "images/ranks/Menig.png", "source": "https://commons.wikimedia.org/wiki/File:OR-2_Menig_1kl._%C3%A5r_1.jpg" },
+    { "name": "Menig 1", "xp": 50, "mark": "01", "image": "images/ranks/Menig-1.png", "source": "https://commons.wikimedia.org/wiki/File:OR-2_Menig_1kl._%C3%A5r_1.jpg" },
+    { "name": "Menig 2", "xp": 100, "mark": "02", "image": "images/ranks/Menig-2.png", "source": "https://commons.wikimedia.org/wiki/File:OR-2_Menig_1kl._%C3%A5r_3.jpg" },
+    { "name": "Menig 3", "xp": 150, "mark": "03", "image": "images/ranks/Menig-3.png", "source": "https://commons.wikimedia.org/wiki/File:OR-2_Menig_1kl._%C3%A5r_5.jpg" },
+    { "name": "Menig 4", "xp": 200, "mark": "04", "image": "images/ranks/Menig-4.png", "source": "https://commons.wikimedia.org/wiki/File:OR-2_Menig_1kl._%C3%A5r_7.jpg" },
+    { "name": "Vicekorpral", "xp": 300, "mark": "05", "image": "images/ranks/Vice-korpral.webp", "source": "https://commons.wikimedia.org/wiki/File:SWE-Vicekorpral.svg" },
+    { "name": "Korpral", "xp": 650, "mark": "06", "image": "images/ranks/Korpral.webp", "source": "https://commons.wikimedia.org/wiki/File:SWE-Korpral.svg" },
+    { "name": "Överfurir", "xp": 1700, "mark": "08", "image": "images/ranks/Overfurir.webp", "source": "https://commons.wikimedia.org/wiki/File:SWE-%C3%96verfurir.svg" },
+    { "name": "Kadett", "xp": 2100, "mark": "09", "image": "images/ranks/Kadett.webp", "source": "https://commons.wikimedia.org/wiki/File:SWE-Kadett1.svg" },
+    { "name": "Sergeant", "xp": 2500, "mark": "10", "image": "images/ranks/Sergeant.webp", "source": "https://commons.wikimedia.org/wiki/File:SWE-Sergeant.svg" },
+    { "name": "Översergeant", "xp": 3500, "mark": "11", "image": "images/ranks/Oversergeant.webp", "source": "https://commons.wikimedia.org/wiki/File:SWE-%C3%B6versergeant.svg" },
+    { "name": "Fanjunkare", "xp": 5000, "mark": "12", "image": "images/ranks/Fanjunkare.webp", "source": "https://commons.wikimedia.org/wiki/File:SWE-Fanjunkare.svg" },
+    { "name": "Överfanjunkare", "xp": 6500, "mark": "13", "image": "images/ranks/Overfanjunkare.webp", "source": "https://commons.wikimedia.org/wiki/File:OR-7_%C3%96verfanjunkare.png" },
+    { "name": "Förvaltare", "xp": 8000, "mark": "14", "image": "images/ranks/Forvaltare.webp", "source": "https://commons.wikimedia.org/wiki/File:SWE-F%C3%B6rvaltare.svg" },
+    { "name": "Regementsförvaltare", "xp": 10000, "mark": "15", "image": "images/ranks/Regementsforvaltare.webp", "source": "https://commons.wikimedia.org/wiki/File:SWE-Regementsf%C3%B6rvaltare.svg" },
+    { "name": "Fänrik", "xp": 12500, "mark": "16", "image": "images/ranks/Fanrik.webp", "source": "https://commons.wikimedia.org/wiki/File:SWE-F%C3%A4nrik.svg" },
+    { "name": "Löjtnant", "xp": 15000, "mark": "17", "image": "images/ranks/Lojtnant.webp", "source": "https://commons.wikimedia.org/wiki/File:SWE-L%C3%B6jtnant.svg" },
+    { "name": "Kapten", "xp": 18000, "mark": "18", "image": "images/ranks/Kapten.webp", "source": "https://commons.wikimedia.org/wiki/File:SWE-Kapten.svg" },
+    { "name": "Major", "xp": 22000, "mark": "19", "image": "images/ranks/Major.webp", "source": "https://commons.wikimedia.org/wiki/File:SWE-major.svg" },
+    { "name": "Brigadgeneral", "xp": 27000, "mark": "20", "image": "images/ranks/Brigadgeneral.webp", "source": "https://commons.wikimedia.org/wiki/File:SWE-Brigadgeneral.svg" },
+    { "name": "Generalmajor", "xp": 33000, "mark": "21", "image": "images/ranks/Generalmajor (1).webp", "source": "https://commons.wikimedia.org/wiki/File:SWE-Generalmajor.svg" },
+    { "name": "Generallöjtnant", "xp": 40000, "mark": "22", "image": "images/ranks/General-lojtnant.webp", "source": "https://commons.wikimedia.org/wiki/File:SWE-Generall%C3%B6jtnant.svg" },
+    { "name": "General", "xp": 50000, "mark": "23", "image": "images/ranks/General.webp", "source": "https://commons.wikimedia.org/wiki/File:SWE-General.svg" }
+  ]
+}

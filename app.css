@@ -163,7 +163,11 @@ button { color: inherit; }
 .button[disabled] { opacity: .58; cursor: not-allowed; }
 
 .profile-strip { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; margin: 24px 0; padding: 18px; }
-.rank-insignia { display: grid; width: 66px; height: 66px; place-items: center; border: 2px solid #d5d1bd; border-radius: 24px 24px 30px 30px; background: #d7d4c6; color: #172016; font-size: 29px; }
+.rank-insignia { position: relative; display: grid; width: 66px; height: 66px; flex: 0 0 auto; place-items: center; overflow: hidden; border: 2px solid #d5d1bd; border-radius: 24px 24px 30px 30px; background: #d7d4c6; color: #172016; font-size: 18px; text-decoration: none; }
+.rank-insignia-fallback, .rank-mark-fallback { transition: opacity 120ms ease; }
+.rank-insignia-image, .rank-mark-image { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); object-fit: contain; opacity: 0; }
+.rank-insignia.has-image .rank-insignia-fallback, .rank-mark.has-image .rank-mark-fallback { opacity: 0; }
+.rank-insignia.has-image .rank-insignia-image, .rank-mark.has-image .rank-mark-image { opacity: 1; }
 .profile-name { margin: 0; font: 400 28px/1 var(--display); }
 .profile-rank { margin: 4px 0 8px; color: var(--gold); font: 700 14px var(--condensed); letter-spacing: 2px; text-transform: uppercase; }
 .xp-track { display: flex; gap: 4px; }
@@ -202,14 +206,19 @@ button { color: inherit; }
 .range-control { width: min(210px, 36vw); accent-color: var(--gold); }
 .rank-list { padding: 18px 20px; }
 .rank-list h2 { margin: 0 0 14px; font: 700 18px var(--condensed); letter-spacing: 1.4px; text-transform: uppercase; }
-.rank-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid rgb(232 228 207 / 7%); }
+.rank-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 56px; padding: 5px 0; border-bottom: 1px solid rgb(232 228 207 / 7%); }
 .rank-row:last-child { border: 0; }
-.rank-mark { color: var(--gold); font: 700 16px var(--condensed); }
+.rank-row.rank-current .rank-name, .rank-row.rank-current .rank-xp { color: var(--gold-light); }
+.rank-mark { position: relative; display: grid; width: 38px; height: 48px; place-items: center; color: var(--gold); font: 700 15px var(--condensed); text-decoration: none; }
+.rank-mark-image { inset: 1px 5px; width: calc(100% - 10px); height: calc(100% - 2px); }
+.rank-mark:hover { color: var(--gold-light); }
 .rank-name { font: 700 15px var(--condensed); }
 .rank-xp { color: var(--muted); font: 500 12px var(--condensed); letter-spacing: 1px; }
+.rank-credit { margin: 14px 0 0; color: var(--dim); font-size: 12px; line-height: 1.4; }
 .account-status { margin-top: 18px; padding: 16px; border: 1px solid #5b5231; border-radius: 7px; background: rgb(229 184 23 / 7%); }
 .account-status h3 { margin: 0 0 6px; color: var(--gold-light); font: 700 17px var(--condensed); letter-spacing: 1px; text-transform: uppercase; }
 .account-status p { color: #c1c6b5; font-size: 14px; line-height: 1.5; }
+.rank-up-toast { position: fixed; z-index: 20; right: 20px; bottom: 20px; max-width: min(420px, calc(100vw - 40px)); padding: 14px 18px; border: 1px solid var(--gold); border-left-width: 4px; border-radius: 7px; background: var(--panel-raised); box-shadow: 0 8px 24px rgb(0 0 0 / 35%); color: var(--ink); font: 700 16px var(--condensed); letter-spacing: 1px; }
 .footer { padding: 25px 0 0; color: var(--dim); font-size: 13px; text-align: center; }
 
 dialog { width: min(460px, calc(100vw - 32px)); padding: 26px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
@@ -255,6 +264,7 @@ dialog .button { margin-top: 10px; }
   .account-panel { grid-template-columns: 1fr; }
   .account-panel .button { width: 100%; }
   .settings-layout { grid-template-columns: 1fr; }
+  .rank-up-toast { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); left: 16px; max-width: none; text-align: center; }
 }
 
 @media (max-width: 430px) {

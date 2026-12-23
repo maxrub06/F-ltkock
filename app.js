@@ -1,14 +1,68 @@
-const xpRanks = [
-  { name: "Rekryt", xp: 0 },
-  { name: "Menig", xp: 100 },
-  { name: "Vicekorpral", xp: 300 },
-  { name: "Korpral", xp: 650 },
-  { name: "Furir", xp: 1100 },
-  { name: "Överfurir", xp: 1700 },
-  { name: "Sergeant", xp: 2500 },
-  { name: "Översergeant", xp: 3500 },
-  { name: "Fanjunkare", xp: 5000 }
-];
+const defaultRankConfig = {
+  startingRank: "Menig 1",
+  correctAnswerXp: 10,
+  perfectRoundBonusXp: 40,
+  ranks: [
+    { name: "Menig 1", xp: 0, mark: "01" },
+    { name: "Menig 2", xp: 50, mark: "02" },
+    { name: "Menig 3", xp: 100, mark: "03" },
+    { name: "Menig 4", xp: 200, mark: "04" },
+    { name: "Vicekorpral", xp: 300, mark: "05" },
+    { name: "Korpral", xp: 650, mark: "06" },
+    { name: "Furir", xp: 1100, mark: "07" },
+    { name: "Överfurir", xp: 1700, mark: "08" },
+    { name: "Kadett", xp: 2100, mark: "09" },
+    { name: "Sergeant", xp: 2500, mark: "10" },
+    { name: "Översergeant", xp: 3500, mark: "11" },
+    { name: "Fanjunkare", xp: 5000, mark: "12" },
+    { name: "Överfanjunkare", xp: 6500, mark: "13" },
+    { name: "Förvaltare", xp: 8000, mark: "14" },
+    { name: "Regementsförvaltare", xp: 10000, mark: "15" },
+    { name: "Fänrik", xp: 12500, mark: "16" },
+    { name: "Löjtnant", xp: 15000, mark: "17" },
+    { name: "Kapten", xp: 18000, mark: "18" },
+    { name: "Major", xp: 22000, mark: "19" },
+    { name: "Brigadgeneral", xp: 27000, mark: "20" },
+    { name: "Generalmajor", xp: 33000, mark: "21" },
+    { name: "Generallöjtnant", xp: 40000, mark: "22" },
+    { name: "General", xp: 50000, mark: "23" }
+  ]
+};
+
+const defaultRankImages = {
+  "Menig 1": { image: "images/ranks/Menig-1.png", source: "https://commons.wikimedia.org/wiki/File:OR-2_Menig_1kl._%C3%A5r_1.jpg" },
+  "Menig 2": { image: "images/ranks/Menig-2.png", source: "https://commons.wikimedia.org/wiki/File:OR-2_Menig_1kl._%C3%A5r_3.jpg" },
+  "Menig 3": { image: "images/ranks/Menig-3.png", source: "https://commons.wikimedia.org/wiki/File:OR-2_Menig_1kl._%C3%A5r_5.jpg" },
+  "Menig 4": { image: "images/ranks/Menig-4.png", source: "https://commons.wikimedia.org/wiki/File:OR-2_Menig_1kl._%C3%A5r_7.jpg" },
+  Vicekorpral: { image: "images/ranks/Vice-korpral.webp", source: "https://commons.wikimedia.org/wiki/File:SWE-Vicekorpral.svg" },
+  Korpral: { image: "images/ranks/Korpral.webp", source: "https://commons.wikimedia.org/wiki/File:SWE-Korpral.svg" },
+  Furir: { image: "images/ranks/Furir.webp", source: "https://commons.wikimedia.org/wiki/File:SWE-Furir.svg" },
+  Överfurir: { image: "images/ranks/Overfurir.webp", source: "https://commons.wikimedia.org/wiki/File:SWE-%C3%96verfurir.svg" },
+  Kadett: { image: "images/ranks/Kadett.webp", source: "https://commons.wikimedia.org/wiki/File:SWE-Kadett1.svg" },
+  Sergeant: { image: "images/ranks/Sergeant.webp", source: "https://commons.wikimedia.org/wiki/File:SWE-Sergeant.svg" },
+  Översergeant: { image: "images/ranks/Oversergeant.webp", source: "https://commons.wikimedia.org/wiki/File:SWE-%C3%B6versergeant.svg" },
+  Fanjunkare: { image: "images/ranks/Fanjunkare.webp", source: "https://commons.wikimedia.org/wiki/File:SWE-Fanjunkare.svg" },
+  Överfanjunkare: { image: "images/ranks/Overfanjunkare.webp", source: "https://commons.wikimedia.org/wiki/File:OR-7_%C3%96verfanjunkare.png" },
+  Förvaltare: { image: "images/ranks/Forvaltare.webp", source: "https://commons.wikimedia.org/wiki/File:SWE-F%C3%B6rvaltare.svg" },
+  Regementsförvaltare: { image: "images/ranks/Regementsforvaltare.webp", source: "https://commons.wikimedia.org/wiki/File:SWE-Regementsf%C3%B6rvaltare.svg" },
+  Fänrik: { image: "images/ranks/Fanrik.webp", source: "https://commons.wikimedia.org/wiki/File:SWE-F%C3%A4nrik.svg" },
+  Löjtnant: { image: "images/ranks/Lojtnant.webp", source: "https://commons.wikimedia.org/wiki/File:SWE-L%C3%B6jtnant.svg" },
+  Kapten: { image: "images/ranks/Kapten.webp", source: "https://commons.wikimedia.org/wiki/File:SWE-Kapten.svg" },
+  Major: { image: "images/ranks/Major.webp", source: "https://commons.wikimedia.org/wiki/File:SWE-major.svg" },
+  Brigadgeneral: { image: "images/ranks/Brigadgeneral.webp", source: "https://commons.wikimedia.org/wiki/File:SWE-Brigadgeneral.svg" },
+  Generalmajor: { image: "images/ranks/Generalmajor (1).webp", source: "https://commons.wikimedia.org/wiki/File:SWE-Generalmajor.svg" },
+  Generallöjtnant: { image: "images/ranks/General-lojtnant.webp", source: "https://commons.wikimedia.org/wiki/File:SWE-Generall%C3%B6jtnant.svg" },
+  General: { image: "images/ranks/General.webp", source: "https://commons.wikimedia.org/wiki/File:SWE-General.svg" }
+};
+
+defaultRankConfig.ranks = defaultRankConfig.ranks.map((rank) => ({
+  ...rank,
+  ...defaultRankImages[rank.name]
+}));
+
+let xpRanks = defaultRankConfig.ranks;
+let xpPerCorrectAnswer = defaultRankConfig.correctAnswerXp;
+let perfectRoundBonusXp = defaultRankConfig.perfectRoundBonusXp;
 
 const games = [
   { title: "Isolerkärl 18 liter", detail: "Lär dig delarna och deras placering.", number: "MATERIEL · 18 L" },
@@ -53,6 +107,9 @@ const pages = {
 const page = document.body.dataset.page || "home";
 const app = document.querySelector("#app");
 const storedSettings = readStored("faltkock-settings", {});
+const savedProgress = readStored("faltkock-progress", {});
+let totalXp = Number.isSafeInteger(savedProgress.totalXp) && savedProgress.totalXp > 0 ? savedProgress.totalXp : 0;
+const awardedXpKeys = new Set(Array.isArray(savedProgress.awardedKeys) ? savedProgress.awardedKeys.filter((key) => typeof key === "string") : []);
 
 function readStored(key, fallback) {
   try {
@@ -61,6 +118,96 @@ function readStored(key, fallback) {
   } catch {
     return fallback;
   }
+}
+
+function isValidRankConfig(config) {
+  if (!config || !Array.isArray(config.ranks) || config.ranks.length === 0) return false;
+  if (config.startingRank !== config.ranks[0].name || config.ranks[0].xp !== 0) return false;
+  if (!Number.isSafeInteger(config.correctAnswerXp) || config.correctAnswerXp <= 0) return false;
+  if (!Number.isSafeInteger(config.perfectRoundBonusXp) || config.perfectRoundBonusXp < 0) return false;
+
+  return config.ranks.every((rank, index) =>
+    typeof rank.name === "string" && rank.name.length > 0 &&
+    typeof rank.mark === "string" &&
+    Number.isSafeInteger(rank.xp) && rank.xp >= 0 &&
+    (index === 0 || rank.xp > config.ranks[index - 1].xp)
+  );
+}
+
+function loadRankConfig() {
+  if (window.location.protocol === "file:" || typeof window.fetch !== "function") return;
+
+  window.fetch("ranks.json")
+    .then((response) => response.ok ? response.json() : null)
+    .then((config) => {
+      if (!isValidRankConfig(config)) return;
+      xpRanks = config.ranks;
+      xpPerCorrectAnswer = config.correctAnswerXp;
+      perfectRoundBonusXp = config.perfectRoundBonusXp;
+      updateProgressDisplays();
+    })
+    .catch(() => {});
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem("faltkock-progress", JSON.stringify({
+      totalXp,
+      awardedKeys: [...awardedXpKeys]
+    }));
+  } catch {
+    return;
+  }
+}
+
+function bindRankImages(root = document) {
+  root.querySelectorAll("img[data-rank-image]").forEach((image) => {
+    const showImage = () => image.closest(".rank-insignia, .rank-mark")?.classList.add("has-image");
+    const useFallback = () => image.remove();
+
+    if (image.complete) {
+      if (image.naturalWidth > 0) showImage();
+      else useFallback();
+      return;
+    }
+
+    image.addEventListener("load", showImage, { once: true });
+    image.addEventListener("error", useFallback, { once: true });
+  });
+}
+
+function updateProgressDisplays() {
+  const profile = document.querySelector(".profile-strip");
+  if (profile) profile.outerHTML = profileStrip();
+
+  const rankRowsContainer = document.querySelector(".rank-rows");
+  if (rankRowsContainer) rankRowsContainer.innerHTML = rankRows();
+  bindRankImages();
+}
+
+function showRankUpToast(rank) {
+  document.querySelector("#rank-up-toast")?.remove();
+  const toast = document.createElement("div");
+  toast.id = "rank-up-toast";
+  toast.className = "rank-up-toast";
+  toast.setAttribute("role", "status");
+  toast.setAttribute("aria-live", "polite");
+  toast.textContent = `Ny spelgrad: ${rank.name}`;
+  (document.querySelector("dialog[open]") || document.body).append(toast);
+  window.setTimeout(() => toast.remove(), 4000);
+}
+
+function awardXp(amount, awardKey) {
+  if (!Number.isSafeInteger(amount) || amount <= 0 || !awardKey || awardedXpKeys.has(awardKey)) return 0;
+
+  const previousRank = currentRank(totalXp);
+  totalXp += amount;
+  const nextRank = currentRank(totalXp);
+  awardedXpKeys.add(awardKey);
+  saveProgress();
+  updateProgressDisplays();
+  if (nextRank.name !== previousRank.name) showRankUpToast(nextRank);
+  return amount;
 }
 
 function escapeHtml(value) {
@@ -81,16 +228,21 @@ function progressSegments(xp = 0) {
 }
 
 function profileStrip() {
-  const xp = 0;
+  const xp = totalXp;
   const rank = currentRank(xp);
-  const name = escapeHtml(storedSettings.name || "Rekryt");
-  return `<section class="profile-strip" aria-label="Din grad och dina erfarenhetspoäng">
-    <div class="rank-insignia" aria-hidden="true">●</div>
+  const nextRank = xpRanks.find((item) => item.xp > xp);
+  const name = escapeHtml(storedSettings.name || "Spelare");
+  const image = rank.image ? `<a class="rank-insignia" href="${escapeHtml(rank.source)}" target="_blank" rel="noreferrer" aria-label="Visa bildkälla och licens för ${escapeHtml(rank.name)}" title="Visa bildkälla och licens">
+      <span class="rank-insignia-fallback">${escapeHtml(rank.mark)}</span>
+      <img class="rank-insignia-image" data-rank-image src="${escapeHtml(rank.image)}" alt="">
+    </a>` : `<div class="rank-insignia" aria-hidden="true">${escapeHtml(rank.mark)}</div>`;
+  return `<section class="profile-strip" aria-label="Din spelgrad och dina erfarenhetspoäng">
+    ${image}
     <div>
       <p class="profile-name">${name}</p>
-      <p class="profile-rank">${rank.name}</p>
+      <p class="profile-rank">Spelgrad: ${rank.name}</p>
       <div class="xp-track" aria-label="${xp} XP">${progressSegments(xp)}</div>
-      <p class="xp-caption">${xp} XP · ${xpRanks[1].xp} till ${xpRanks[1].name}</p>
+      <p class="xp-caption">${xp} XP · ${nextRank ? `${nextRank.xp - xp} till ${nextRank.name}` : "Högsta spelgrad"}</p>
     </div>
   </section>`;
 }
@@ -117,7 +269,7 @@ function homePage() {
   return `<main class="intro-page">
     <section class="hero shell intro-hero" aria-labelledby="hero-title">
       <h1 id="hero-title" class="hero-mark">FÄLTKOCK</h1>
-      <p class="hero-subtitle">Plugghjälp inför slutprovet</p>
+      <p class="hero-subtitle">Plugghjälp inför befattningsutbildning</p>
       <a class="button" href="meny.html">Gå vidare <span aria-hidden="true">→</span></a>
       <p class="hero-note">En samlingsplats för utbildning och repetition.</p>
     </section>
@@ -172,7 +324,7 @@ function gkPage() {
     ${profileStrip()}
     <div class="section-heading"><h2>Spellägen</h2></div>
     <section class="mode-grid" aria-label="Spellägen">${cards}</section>
-    <p class="notice">Spellägena är förberedda. Frågor, svar och poängsättning läggs till när kursmaterialet har skickats in.</p>
+    <p class="notice">CABCDE ger 10 XP per rätt steg. Övriga spellägen väntar på kursmaterial.</p>
     <dialog id="mode-dialog" aria-labelledby="dialog-title">
       <p class="eyebrow">Övningsmaterial saknas</p><h2 id="dialog-title"></h2>
       <p>Det här spelläget väntar på frågor och facit. Inga poäng delas ut innan innehållet är på plats.</p>
@@ -231,16 +383,19 @@ function otherCoursePage(courseTitle, courseKicker, description) {
 }
 
 function rankRows() {
-  const symbols = ["○", "⌃", "⌃⌃", "≋", "≋", "≋", "≋", "≋", "≋"];
-  return xpRanks.map((rank, index) => `<div class="rank-row">
-    <span class="rank-mark" aria-hidden="true">${symbols[index]}</span>
+  const activeRank = currentRank(totalXp).name;
+  return xpRanks.map((rank) => `<div class="rank-row${rank.name === activeRank ? " rank-current" : ""}"${rank.name === activeRank ? " aria-current=\"true\"" : ""}>
+    <a class="rank-mark" href="${escapeHtml(rank.source)}" target="_blank" rel="noreferrer" aria-label="Visa bildkälla och licens för ${escapeHtml(rank.name)}" title="Visa bildkälla och licens">
+      <span class="rank-mark-fallback">${escapeHtml(rank.mark)}</span>
+      <img class="rank-mark-image" data-rank-image src="${escapeHtml(rank.image)}" alt="">
+    </a>
     <span class="rank-name">${rank.name}</span>
     <span class="rank-xp">${rank.xp} XP</span>
   </div>`).join("");
 }
 
 function settingsPage() {
-  const name = escapeHtml(storedSettings.name || "Rekryt");
+  const name = escapeHtml(storedSettings.name || "Spelare");
   const checked = (key, fallback = false) => (storedSettings[key] ?? fallback) ? "checked" : "";
   const volume = Number.isFinite(storedSettings.volume) ? storedSettings.volume : 60;
   const musicVolume = Number.isFinite(storedSettings.musicVolume) ? storedSettings.musicVolume : 75;
@@ -263,8 +418,7 @@ function settingsPage() {
         </section>
       </div>
       <aside>
-        <section class="rank-list" aria-labelledby="ranks-heading"><h2 id="ranks-heading">Grader och XP</h2>${rankRows()}</section>
-        <div class="account-status"><h3>Profilstatus</h3><p>XP och grad visas här. Poäng kan börja tjänas när spellägenas innehåll och kontoanslutning är klara.</p></div>
+        <div class="account-status"><h3>Profilstatus</h3><p>XP och spelgrad sparas lokalt på den här enheten. Kontosynk kräver en serveranslutning.</p></div>
       </aside>
     </div>
     <p class="footer">Fältkock · Version 2026-12-23</p>
@@ -282,6 +436,8 @@ const pageContent = {
 };
 
 app.innerHTML = `${header()}${(pageContent[page] || homePage)()}`;
+bindRankImages();
+loadRankConfig();
 
 document.querySelector("[data-back]")?.addEventListener("click", () => {
   if (window.history.length > 1) window.history.back();
@@ -301,6 +457,11 @@ document.querySelector("[data-close]")?.addEventListener("click", () => document
 let cabcdeQuestion = 0;
 let cabcdeScore = 0;
 let cabcdeAnswered = false;
+let cabcdeAttemptId = "";
+
+function newCabcdeAttemptId() {
+  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
 
 function renderCabcdeQuestion() {
   const game = document.querySelector("#cabcde-game");
@@ -308,7 +469,11 @@ function renderCabcdeQuestion() {
 
   if (cabcdeQuestion >= cabcdeSteps.length) {
     document.querySelector("#cabcde-header-progress").textContent = "KLART";
-    game.innerHTML = `<p class="eyebrow">Klart</p><h3 class="cabcde-prompt">${cabcdeScore} av ${cabcdeSteps.length} rätt</h3><button class="button small" type="button" data-cabcde-restart>Spela igen</button>`;
+    const perfectBonus = cabcdeScore === cabcdeSteps.length
+      ? awardXp(perfectRoundBonusXp, `volunteer-cabcde:${cabcdeAttemptId}:perfect`)
+      : 0;
+    const bonusMessage = perfectBonus ? `<p class="cabcde-feedback is-correct">Perfekt runda! +${perfectBonus} XP bonus.</p>` : "";
+    game.innerHTML = `<p class="eyebrow">Klart</p><h3 class="cabcde-prompt">${cabcdeScore} av ${cabcdeSteps.length} rätt</h3>${bonusMessage}<button class="button small" type="button" data-cabcde-restart>Spela igen</button>`;
     return;
   }
 
@@ -324,6 +489,7 @@ document.querySelector("[data-cabcde]")?.addEventListener("click", () => {
   cabcdeQuestion = 0;
   cabcdeScore = 0;
   cabcdeAnswered = false;
+  cabcdeAttemptId = newCabcdeAttemptId();
   renderCabcdeQuestion();
   document.querySelector("#cabcde-dialog").showModal();
 });
@@ -335,13 +501,14 @@ document.querySelector("#cabcde-game")?.addEventListener("click", (event) => {
   if (answerButton && !cabcdeAnswered) {
     const correct = Number(answerButton.dataset.cabcdeAnswer) === cabcdeQuestion;
     cabcdeAnswered = true;
+    const earnedXp = correct ? awardXp(xpPerCorrectAnswer, `volunteer-cabcde:${cabcdeAttemptId}:step:${cabcdeQuestion + 1}`) : 0;
     if (correct) cabcdeScore++;
     playCabcdeFeedback(correct);
 
     document.querySelectorAll("[data-cabcde-answer]").forEach((button) => { button.disabled = true; });
     const feedback = document.querySelector(".cabcde-feedback");
     feedback.textContent = correct
-      ? "Rätt."
+      ? earnedXp ? `Rätt. +${earnedXp} XP.` : "Rätt. XP för det här steget är redan intjänad."
       : `Inte riktigt. Rätt svar: ${cabcdeSteps[cabcdeQuestion].meaning}.`;
     feedback.classList.add(correct ? "is-correct" : "is-incorrect");
 
@@ -364,6 +531,7 @@ document.querySelector("#cabcde-game")?.addEventListener("click", (event) => {
     cabcdeQuestion = 0;
     cabcdeScore = 0;
     cabcdeAnswered = false;
+    cabcdeAttemptId = newCabcdeAttemptId();
     renderCabcdeQuestion();
   }
 });
