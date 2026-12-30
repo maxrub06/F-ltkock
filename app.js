@@ -288,13 +288,13 @@ function header() {
     return `<header class="site-header intro-header"><p>FÄLTKOCK &nbsp;·&nbsp; UTBILDNING &nbsp;·&nbsp; 2026-12-23</p></header>`;
   }
   return `<header class="site-header">
-    <button class="icon-button" type="button" data-back aria-label="Gå tillbaka">‹</button>
-    <a class="brand" href="index.html" aria-label="Till startsidan">
+    ${page === "menu" ? "" : '<button class="icon-button" type="button" data-back aria-label="Gå tillbaka">‹</button>'}
+    ${page === "menu" ? '<div class="brand">' : '<a class="brand" href="index.html" aria-label="Till startsidan">'}
       <span class="brand-kicker">${current.kicker}</span>
       <strong>${current.title}</strong>
-    </a>
+    ${page === "menu" ? "</div>" : "</a>"}
     <nav class="header-actions" aria-label="Huvudmeny">
-      <a class="home-button" href="index.html" aria-label="Startsida">⌂</a>
+      ${page === "menu" ? "" : '<a class="home-button" href="meny.html" aria-label="Utbildningsmeny">⌂</a>'}
       <a class="header-link" href="inställningar.html">Inställningar</a>
     </nav>
   </header>`;
