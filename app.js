@@ -472,11 +472,11 @@ function settingsPage() {
   const checked = (key, fallback = false) => (storedSettings[key] ?? fallback) ? "checked" : "";
   const volume = Number.isFinite(storedSettings.volume) ? storedSettings.volume : 60;
   const musicVolume = Number.isFinite(storedSettings.musicVolume) ? storedSettings.musicVolume : 75;
-  return `<main class="shell">
+  return `<main class="shell mode-menu-page">
     <div class="page-heading"><p class="eyebrow">Fältkock</p><h1>Inställningar</h1></div>
     <div class="settings-layout">
       <div>
-        <section class="panel" id="konto" aria-labelledby="account-heading">
+        <section class="panel" aria-labelledby="account-heading">
           <div class="panel-heading"><h2 id="account-heading">Mitt konto</h2><p>Konto och synk mellan enheter kräver en serveranslutning.</p></div>
           <div class="setting-row"><div><span class="setting-title">Visningsnamn</span><span class="setting-description">Används lokalt på den här enheten.</span></div><input class="text-input" id="profile-name" type="text" maxlength="24" value="${name}" autocomplete="nickname" aria-label="Visningsnamn"></div>
           <div class="setting-row"><div><span class="setting-title">Registrering och inloggning</span><span class="setting-description">Aktiveras när backend finns på plats.</span></div><button class="button secondary small" type="button" disabled>Väntar</button></div>
@@ -491,7 +491,7 @@ function settingsPage() {
         </section>
       </div>
       <aside>
-        <div class="account-status"><h3>Profilstatus</h3><p>XP och spelgrad sparas lokalt på den här enheten. Kontosynk kräver en serveranslutning.</p></div>
+        <div class="account-status"><h3>Profilstatus</h3><p>XP och spelgrad sparas lokalt på den här enheten.</p></div>
       </aside>
     </div>
     <p class="footer">Fältkock · Version 2026-12-23</p>

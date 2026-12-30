@@ -222,7 +222,7 @@ body[data-page="menu"] .site-header { grid-template-columns: minmax(0, 1fr) auto
 .account-status h3 { margin: 0 0 6px; color: var(--gold-light); font: 700 17px var(--condensed); letter-spacing: 1px; text-transform: uppercase; }
 .account-status p { color: #c1c6b5; font-size: 14px; line-height: 1.5; }
 .rank-up-toast { position: fixed; z-index: 20; right: 20px; bottom: 20px; max-width: min(420px, calc(100vw - 40px)); padding: 14px 18px; border: 1px solid var(--gold); border-left-width: 4px; border-radius: 7px; background: var(--panel-raised); box-shadow: 0 8px 24px rgb(0 0 0 / 35%); color: var(--ink); font: 700 16px var(--condensed); letter-spacing: 1px; }
-.footer { padding: 25px 0 0; color: var(--dim); font-size: 13px; text-align: center; }
+.footer { margin-bottom: 0; padding: 25px 0 0; color: var(--dim); font-size: 13px; text-align: center; }
 
 dialog { width: min(460px, calc(100vw - 32px)); padding: 26px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
 dialog::backdrop { background: rgb(0 0 0 / 72%); backdrop-filter: blur(3px); }
@@ -268,6 +268,7 @@ dialog .button { margin-top: 10px; }
   .account-panel { grid-template-columns: 1fr; margin-top: 12px; }
   .account-panel .button { width: 100%; }
   .settings-layout { grid-template-columns: 1fr; }
+  .account-status { margin-top: 0; }
   .rank-up-toast { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); left: 16px; max-width: none; text-align: center; }
 }
 
