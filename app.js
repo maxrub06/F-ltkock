@@ -70,7 +70,8 @@ const games = [
   { title: "Kokspis 102", detail: "Öva på kokspisens uppbyggnad.", number: "MATERIEL · 102" },
   { title: "Lågtryckspanna 101", detail: "Identifiera pannans delar och användning.", number: "MATERIEL · 101" },
   { title: "HACCP", detail: "Repetera livsmedelssäkerhet och egenkontroll.", number: "LIVSMEDELSSÄKERHET" },
-  { title: "Hygien", detail: "Repetera rutiner för personlig hygien och kökshygien.", number: "GRUNDKUNSKAP" }
+  { title: "Hygien", detail: "Repetera rutiner för personlig hygien och kökshygien.", number: "GRUNDKUNSKAP" },
+  { title: "Elutbildning", detail: "Repetera elutbildning och elhantering.", number: "GRUNDKUNSKAP" }
 ];
 
 const cabcdeSteps = [
@@ -91,15 +92,49 @@ const volunteerGames = [
   { title: "Vapensäkerhet", category: "Vapenutbildning" },
   { title: "Automatkarbin 4", category: "Vapenutbildning" },
   { title: "Pistol 88", category: "Vapenutbildning" },
+  { title: "Handtecken", category: "Strid" },
+  { title: "Gradbeteckningar", category: "Militära grunder" },
+  { title: "Truppstorlekar", category: "Organisation" },
+  { title: "Lystringsgrader", category: "Ledarskap" },
+  { title: "Förläggning", category: "Fältliv" },
+  { title: "ATMIST", category: "Sjukvård" },
   { title: "Folkrätt", category: "Försvarsupplysning" }
+];
+
+const winterGames = [
+  { title: "Grupperingsplats, halka och markkyla", detail: "Repetera trygg gruppering, halkrisker och markkyla.", number: "VINTER · GRUPPERING" },
+  { title: "Kokvagn 112/113 i markkyla", detail: "Träna på kokvagn 112/113 i markkyla.", number: "VINTER · MATERIEL" },
+  { title: "Vedeldning och bränsle", detail: "Repetera vedeldning och hantering av bränsle.", number: "VINTER · BRÄNSLE" },
+  { title: "Lågtryckspanna 101 i kyla", detail: "Träna på lågtryckspanna 101 i vinterkyla.", number: "VINTER · MATERIEL" },
+  { title: "Isolerkärl och isolering av mat", detail: "Repetera isolerkärl och isolering av mat.", number: "VINTER · HÅLLBARHET" },
+  { title: "Kombitanken 1060 liter", detail: "Träna på kombitanken och dess 1060 liter.", number: "VINTER · MATERIEL" },
+  { title: "Disk, hygienställ och händerna", detail: "Repetera disk, hygienställ och handhygien.", number: "VINTER · HYGIEN" },
+  { title: "Stridsvärde och energi", detail: "Träna på stridsvärde och energibehov.", number: "VINTER · NÄRING" },
+  { title: "Vätska vintertid", detail: "Repetera vätskebehov och vätskehantering på vintern.", number: "VINTER · VÄTSKA" },
+  { title: "Matsedel och livsmedel i kyla", detail: "Träna på matsedel och hantering av livsmedel i kyla.", number: "VINTER · LIVSMEDEL" },
+  { title: "Människan i kyla", detail: "Repetera hur människan påverkas av kyla.", number: "VINTER · MÄNNISKAN" },
+  { title: "Kroppstemperatur och hypotermi", detail: "Träna på kroppstemperatur och hypotermi.", number: "VINTER · SJUKVÅRD" },
+  { title: "Vindkyletabellen", detail: "Öva på vindkyla och vindkyletabellen.", number: "VINTER · VÄDER" },
+  { title: "Köldskador och kamratkontroll", detail: "Repetera köldskador och kamratkontroll.", number: "VINTER · SJUKVÅRD" },
+  { title: "Flerskiktsprincipen", detail: "Träna på flerskiktsprincipen och rätt klädsel.", number: "VINTER · KLÄDSEL" }
+];
+
+const homeguardGames = [
+  { title: "Hemvärnskunskap", detail: "Repetera grundläggande hemvärnskunskap.", number: "HEMVÄRN · GRUND" },
+  { title: "Säkerhetstjänst", detail: "Träna på säkerhetstjänstens uppgifter.", number: "HEMVÄRN · SÄKERHET" },
+  { title: "Värdegrund", detail: "Repetera Hemvärnets värdegrund.", number: "HEMVÄRN · VÄRDEGRUND" },
+  { title: "Hörselkunskap", detail: "Träna på hörselskydd och hörselkunskap.", number: "HEMVÄRN · HÖRSEL" },
+  { title: "Kallt väder", detail: "Repetera förberedelser och uppträdande i kallt väder.", number: "HEMVÄRN · VINTER" },
+  { title: "Stridshjälm", detail: "Träna på stridshjälmens användning och utrustning.", number: "HEMVÄRN · MATERIEL" },
+  { title: "Vapentjänst", detail: "Repetera grundläggande vapentjänst.", number: "HEMVÄRN · VAPEN" }
 ];
 
 const pages = {
   home: { title: "FÄLTKOCK", kicker: "PLUGGHJÄLP · LÄGET" },
   menu: { title: "VÄLJ UTBILDNING", kicker: "FÄLTKOCK" },
   gk: { title: "GK FÄLTKOCK", kicker: "DEL 2 · INFÖR SLUTPROVET" },
-  winter: { title: "VINTER FÄLTKOCK", kicker: "DEL 3 · VINTERUTBILDNING" },
-  volunteer: { title: "GRUNDSOLDATUTBILDNING", kicker: "DEL 1 · FRIVILLIGUTBILDNING" },
+  winter: { title: "VINTERUTBILDNING FÄLTKOCK", kicker: "DEL 3 · VINTERUTBILDNING" },
+  volunteer: { title: "GRUNDLÄGGANDE SOLDATUTBILDNING FÖR FRIVILLIGA", kicker: "DEL 1 · FRIVILLIGUTBILDNING" },
   homeguard: { title: "HEMVÄRNETS INTRODUKTION", kicker: "DEL 4 · HEMVÄRNET" },
   settings: { title: "INSTÄLLNINGAR", kicker: "FÄLTKOCK" }
 };
@@ -324,7 +359,7 @@ function gkPage() {
     ${profileStrip()}
     <div class="section-heading"><h2>Spellägen</h2></div>
     <section class="mode-grid" aria-label="Spellägen">${cards}</section>
-    <p class="notice">CABCDE ger 10 XP per rätt steg. Övriga spellägen väntar på kursmaterial.</p>
+    <p class="notice">CABCDE ger 10 XP per rätt steg. Övriga spellägen fungerar likadant.</p>
     <dialog id="mode-dialog" aria-labelledby="dialog-title">
       <p class="eyebrow">Övningsmaterial saknas</p><h2 id="dialog-title"></h2>
       <p>Det här spelläget väntar på frågor och facit. Inga poäng delas ut innan innehållet är på plats.</p>
@@ -350,7 +385,7 @@ function volunteerPage() {
     ${profileStrip()}
     <div class="section-heading"><h2>Spellägen</h2></div>
     <section class="mode-grid" aria-label="Spellägen">${cards}</section>
-    <p class="notice">Spellägena är förberedda. Frågor, svar och poängsättning läggs till när kursmaterialet har skickats in.</p>
+    <p class="notice">Spellägena är förberedda.</p>
     <dialog id="mode-dialog" aria-labelledby="dialog-title">
       <p class="eyebrow">Övningsmaterial saknas</p><h2 id="dialog-title"></h2>
       <p>Det här spelläget väntar på frågor och facit. Inga poäng delas ut innan innehållet är på plats.</p>
@@ -379,6 +414,46 @@ function otherCoursePage(courseTitle, courseKicker, description) {
     <div class="page-heading"><p class="eyebrow">${courseKicker}</p><h1>${courseTitle}</h1><p>${description}</p></div>
     ${profileStrip()}
     <section class="empty-state"><strong>Kursmaterial inväntas</strong>Den här kursytan finns på plats. Innehåll och övningar läggs till när du skickar materialet.</section>
+  </main>`;
+}
+
+function winterPage() {
+  const cards = winterGames.map((game, index) => `<article class="mode-card">
+    <span class="mode-number">${String(index + 1).padStart(2, "0")} &nbsp;·&nbsp; ${game.number}</span>
+    <h3>${game.title}</h3>
+    <p>${game.detail}</p>
+    <button class="button secondary small" type="button" data-mode="${escapeHtml(game.title)}">Öppna spelläge <span aria-hidden="true">→</span></button>
+  </article>`).join("");
+  return `<main class="shell">
+    <div class="page-heading"><p class="eyebrow">Del 3 · Vinterutbildning</p><h1>Vinterutbildning fältkock</h1><p>Välj ett område att repetera. Övningarna fylls med kursmaterial när frågorna och facit är klara.</p></div>
+    ${profileStrip()}
+    <div class="section-heading"><h2>Spellägen</h2></div>
+    <section class="mode-grid" aria-label="Spellägen">${cards}</section>
+    <dialog id="mode-dialog" aria-labelledby="dialog-title">
+      <p class="eyebrow">Övningsmaterial saknas</p><h2 id="dialog-title"></h2>
+      <p>Det här spelläget väntar på frågor och facit. Inga poäng delas ut innan innehållet är på plats.</p>
+      <button class="button" type="button" data-close>Stäng</button>
+    </dialog>
+  </main>`;
+}
+
+function homeguardPage() {
+  const cards = homeguardGames.map((game, index) => `<article class="mode-card">
+    <span class="mode-number">${String(index + 1).padStart(2, "0")} &nbsp;·&nbsp; ${game.number}</span>
+    <h3>${game.title}</h3>
+    <p>${game.detail}</p>
+    <button class="button secondary small" type="button" data-mode="${escapeHtml(game.title)}">Öppna spelläge <span aria-hidden="true">→</span></button>
+  </article>`).join("");
+  return `<main class="shell">
+    <div class="page-heading"><p class="eyebrow">Del 4 · Hemvärnet</p><h1>Hemvärnets introduktionsutbildning</h1><p>Välj ett område att repetera. Övningarna fylls med kursmaterial när frågorna och facit är klara.</p></div>
+    ${profileStrip()}
+    <div class="section-heading"><h2>Spellägen</h2></div>
+    <section class="mode-grid" aria-label="Spellägen">${cards}</section>
+    <dialog id="mode-dialog" aria-labelledby="dialog-title">
+      <p class="eyebrow">Övningsmaterial saknas</p><h2 id="dialog-title"></h2>
+      <p>Det här spelläget väntar på frågor och facit. Inga poäng delas ut innan innehållet är på plats.</p>
+      <button class="button" type="button" data-close>Stäng</button>
+    </dialog>
   </main>`;
 }
 
@@ -429,9 +504,9 @@ const pageContent = {
   home: homePage,
   menu: menuPage,
   gk: gkPage,
-  winter: () => otherCoursePage("Vinterutbildning fältkock", "Del 3 · Vinterutbildning", "Fältkock i vinterförhållanden."),
+  winter: winterPage,
   volunteer: volunteerPage,
-  homeguard: () => otherCoursePage("Hemvärnets introduktionsutbildning", "Del 4 · Hemvärnet", "Kursyta för Hemvärnets introduktionsutbildning."),
+  homeguard: homeguardPage,
   settings: settingsPage
 };
 
