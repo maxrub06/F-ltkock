@@ -733,7 +733,7 @@ function playCabcdeFeedback(correct) {
 const buttonSoundSelector = "button, a[href], [role=\"button\"], input[type=\"button\"], input[type=\"submit\"], input[type=\"checkbox\"], input[type=\"radio\"], input[type=\"range\"], select, summary";
 
 function isButtonSoundTarget(target) {
-  return target instanceof Element && target.closest(buttonSoundSelector);
+  return target instanceof Element && !target.closest("[data-cabcde-answer]") && target.closest(buttonSoundSelector);
 }
 
 document.addEventListener("pointerdown", (event) => {
