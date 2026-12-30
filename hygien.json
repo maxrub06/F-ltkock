@@ -1,0 +1,55 @@
+{
+  "titel": "Hygien",
+  "anmärkning": "Uppgifterna återger uppladdat utbildningsmaterial och är inte kontrollerade mot aktuella regler. Följ gällande hygienrutiner vid praktiskt arbete.",
+  "livsmedelshygien_och_personal": {
+    "källa": "Uppladdade bilder 2026-12-30 kl. 22:23, bild 9",
+    "punkter": [
+      "Livsmedelshygien omfattar åtgärder för att hindra livsmedel från att bli skadliga eller förstöras. Både ansvariga chefer och personal som hanterar och tillagar maten behöver kunskap.",
+      "Värme, fukt och damm kan gynna sjukdomsframkallande mikroorganismer och insekter. Ventilation är viktig för att leda ut fukt och värme ur köket.",
+      "Livsmedelspersonal bör ha möjlighet att duscha dagligen och tillgång till egna, lättstädade toaletter med tvål och varmt och kallt vatten för handtvätt.",
+      "Handtvätt med tvål och varmt och kallt vatten ska också finnas i omedelbar anslutning till livsmedelshanteringen; handdesinfektion kan komplettera.",
+      "Rökning, snusning och ätande ska inte förekomma under arbete med livsmedel. Provsmakning ska ske utan att maten kontamineras.",
+      "Personal ska vara utbildad i bland annat livsmedelshygien samt hantering, skötsel och underhåll av aktuell utrustning.",
+      "Händerna tvättas efter toalettbesök, innan arbetet återupptas efter oren hantering och vid byte av hantering, exempelvis från grönsaker till kött.",
+      "Personal med öppna sår på händerna ska inte hantera oförpackade livsmedel. Hosta eller nys inte över maten."
+    ]
+  },
+  "handtvätt": {
+    "källa": "Uppladdade bilder 2026-12-30 kl. 22:23, bild 7",
+    "moment": [
+      "Gnid handflatorna mot varandra.",
+      "Gnid höger hand mot vänster handrygg och tvärtom.",
+      "Fläta fingrarna med handflatorna mot varandra.",
+      "Omslut fingrarna med den andra handens fingrar och gnid mot handflatan.",
+      "Tvätta tummen med den andra handen och en roterande rörelse.",
+      "Gnid handflatan med den andra handens fingertoppar."
+    ],
+    "anmärkning": "Bilden innehåller även en skiss över områden på handflata och handrygg som missas olika ofta vid handtvätt."
+  },
+  "sår_och_handskar": {
+    "källa": "Uppladdade bilder 2026-12-30 kl. 22:23, bilder 6 och 7",
+    "punkter": [
+      "Personer med infekterade sår på händerna ska normalt inte arbeta med oförpackade livsmedel. Om arbetet ändå måste utföras ska sår på händer eller andra exponerade kroppsdelar täckas så att maten inte kan kontamineras.",
+      "Handskar tillsammans med plåster kan skydda livsmedel, men handskar garanterar inte god hygien. Handen ska vara ren innan handsken tas på.",
+      "Handskar ska bytas kontinuerligt mellan och ibland under olika arbetsmoment. Handboken rekommenderar generellt handtvätt framför handskar och påpekar att den varma, fuktiga miljön i en handske kan gynna mikroorganismer.",
+      "Om en handske går sönder kan mikroorganismer överföras till livsmedel.",
+      "Bilden om engångshandskar anger sår på händerna, hantering av feta livsmedel och utspisning som tillfällen då handskar kan användas. Kontrollera märkningen så att handskarna är livsmedelsgodkända."
+    ]
+  },
+  "städutrustning": {
+    "källa": "Uppladdade bilder 2026-12-30 kl. 22:23, bild 3",
+    "punkter": [
+      "Köket ska ha separat städutrustning som förvaras så att den lätt torkar. Den kan färgmärkas för att inte blandas ihop med annan städutrustning.",
+      "Moppgarner ska tvättas vid minst 60 °C."
+    ]
+  },
+  "föreskriftsutdrag_hälsodeklaration": {
+    "källa": "Uppladdade bilder 2026-12-30 kl. 22:23, bild 5",
+    "anmärkning": "Utdragets aktualitet och nuvarande giltighet har inte verifierats.",
+    "paragrafer": [
+      { "nummer": 15, "sammanfattning": "Personal som hanterar oförpackade livsmedel inom Försvarsmakten ska enligt utdraget lämna hälsodeklaration snarast efter återkomst från vistelse utanför Norden." },
+      { "nummer": 16, "sammanfattning": "Livsmedelsföretagaren ska bedöma behovet av kompletterande läkarundersökning för att utesluta smittkälla. Läkare ska efter undersökning lämna tjänstbarhetsbedömning baserad på hälsodeklarationen och eventuella kompletterande undersökningar." },
+      { "nummer": 17, "sammanfattning": "Aktuell dokumentation om hälsodeklarationer och tjänstbarhetsbedömningar för personal som hanterar oförpackade livsmedel ska enligt utdraget förvaras på livsmedelsanläggningen." }
+    ]
+  }
+}

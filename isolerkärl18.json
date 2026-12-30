@@ -1,0 +1,78 @@
+{
+  "titel": "Isolerkärl 18 liter",
+  "anmärkning": "Uppgifterna kommer från de uppladdade bilderna. Kontrollera aktuell materieldokumentation före praktisk användning. Positionsnumren i bilderna 3 och 5 skiljer sig och redovisas därför separat.",
+  "data": {
+    "källa_bild": 4,
+    "förrådsbeteckning": "M7032-832011",
+    "förrådsbenämning": "ISOLERKÄRL 18L /T",
+    "volym_liter": 18,
+    "innerbehållares_volym_liter": 7.2,
+    "vikt_kg": 6,
+    "längd_cm": 39,
+    "bredd_cm": 23,
+    "höjd_cm": 47,
+    "dokumentation": {
+      "tillbehörslista": "M7777-631260 TL F M7032-832011-3",
+      "materielvårdsschema": "M7782-096009 MVSCHF ISOKÄRL 18L"
+    }
+  },
+  "varmhållning": {
+    "källa_bild": 4,
+    "starttemperatur_vatten_c": 95,
+    "diagramperiod_timmar": 12,
+    "avlästa_slutvärden": [
+      { "omgivningstemperatur_c": 20, "vattentemperatur_cirka_c": 70 },
+      { "omgivningstemperatur_c": -23, "vattentemperatur_cirka_c": 64 }
+    ],
+    "anmärkning": "Slutvärdena är ungefärligt avlästa ur diagrammet, inte angivna som exakta mätvärden."
+  },
+  "materielförteckning": {
+    "källa_bild": 3,
+    "poster": [
+      { "position": 1, "antal": 1, "förrådsbeteckning": "M7032-832011", "benämning": "Isolerkärl 18L MT", "b_kod": "B", "uppgift": "Av etenplast med bärhandtag, löst lock och två insatsbehållare" },
+      { "position": 2, "antal": 1, "förrådsbeteckning": "F1833-000011", "benämning": "Låsanordning", "b_kod": "B", "referens": "CIPAX-821105" },
+      { "position": 3, "antal": 1, "förrådsbeteckning": "F1404-600878", "benämning": "Kran, K", "b_kod": "B", "referens": "FIV-F1404-600878" },
+      { "position": 4, "antal": 1, "förrådsbeteckning": "F1404-600863", "benämning": "Kranspindel, K", "b_kod": "B", "referens": "FIV-F1404-600863" },
+      { "position": 5, "antal": 1, "förrådsbeteckning": "F1404-600864", "benämning": "Spärr", "b_kod": "B", "referens": "FIV-F1404-600864" },
+      { "position": 6, "antal": 1, "förrådsbeteckning": "F1404-600865", "benämning": "Ratt", "b_kod": "B", "referens": "FIV-F1404-600865" },
+      { "position": 7, "antal": 1, "förrådsbeteckning": "F1404-600867", "benämning": "Läppventil", "b_kod": "B", "referens": "FIV-F1404-600867" },
+      { "position": 8, "antal": 1, "förrådsbeteckning": "F1404-600877", "benämning": "Kranhus", "b_kod": "B", "referens": "FIV-F1404-600877" },
+      { "position": 9, "antal": 1, "förrådsbeteckning": "F1404-600831", "benämning": "Ventilhuspackning", "b_kod": "B", "referens": "FIV-F1404-600831" },
+      { "position": 10, "antal": 1, "förrådsbeteckning": "F1404-600833", "benämning": "Mutter", "b_kod": "B", "referens": "FIV-F1404-600833" },
+      { "position": 11, "antal": 1, "förrådsbeteckning": "F1833-000018", "benämning": "Lock", "b_kod": "B", "referens": "CIPAX-821100" },
+      { "position": 12, "antal": 2, "förrådsbeteckning": "F1833-000017", "benämning": "Lock", "b_kod": "B", "referens": "CIPAX-821201" },
+      { "position": 13, "antal": 2, "förrådsbeteckning": "F1833-000016", "benämning": "Innerbehållare 7,2L", "b_kod": "B", "referens": "CIPAX-821200" },
+      { "position": 14, "antal": 1, "förrådsbeteckning": "M7032-832010", "benämning": "Kärl med bärhandtag", "b_kod": "D", "referens": "CIPAX-5012-1-03" },
+      { "position": 15, "antal": 1, "förrådsbeteckning": "F1833-000013", "benämning": "Bärhandtag", "b_kod": "B", "referens": "CIPAX-821120" },
+      { "position": 16, "antal": 1, "förrådsbeteckning": "F1833-000012", "benämning": "Handtag", "b_kod": "B", "referens": "CIPAX-821116" },
+      { "position": 17, "antal": 1, "förrådsbeteckning": "F1833-000014", "benämning": "Packning", "b_kod": "B", "referens": "CIPAX-821110" },
+      { "position": 18, "antal": 1, "förrådsbeteckning": "F1833-000015", "benämning": "Luftventil, komplett", "b_kod": "B", "referens": "CIPAX-821113" },
+      { "position": 19, "antal": 1, "förrådsbeteckning": "F1404-600831", "benämning": "Ventilhuspackning", "b_kod": "B", "referens": "FIV-F1404-600831" },
+      { "position": 20, "antal": 1, "förrådsbeteckning": "F1404-600832", "benämning": "Läppventil", "b_kod": "B", "referens": "FIV-F1404-600832" }
+    ]
+  },
+  "sprängskiss": {
+    "källa_bild": 5,
+    "delar": [
+      { "nummer": 1, "namn": "Isolerkärl 18 l/T" },
+      { "nummer": 2, "namn": "Låsanordning" },
+      { "nummer": 3, "namn": "Kran/K" },
+      { "nummer": 4, "namn": "Spärr" },
+      { "nummer": 5, "namn": "Ratt" },
+      { "nummer": 6, "namn": "Läppventil" },
+      { "nummer": 7, "namn": "Kranhus" },
+      { "nummer": 8, "namn": "Ventilhuspackning" },
+      { "nummer": 9, "namn": "Mutter" },
+      { "nummer": 10, "namn": "Lock" },
+      { "nummer": 11, "namn": "Lock" },
+      { "nummer": 12, "namn": "Innerbehållare 7,2L" },
+      { "nummer": 13, "namn": "Kärl med bärhandtag" },
+      { "nummer": 14, "namn": "Bärhandtag" },
+      { "nummer": 15, "namn": "Handtag" },
+      { "nummer": 16, "namn": "Packning" },
+      { "nummer": 17, "namn": "Luftventil, komplett" },
+      { "nummer": 18, "namn": "Ventilhuspackning" },
+      { "nummer": 19, "namn": "Läppventil" }
+    ]
+  }
+}

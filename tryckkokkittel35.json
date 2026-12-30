@@ -1,0 +1,58 @@
+{
+  "titel": "Tryckkokkittel 35 liter",
+  "anmärkning": "Uppgifterna kommer från de uppladdade bilderna och är inte kontrollerade mot gällande instruktioner. Använd aktuell materieldokumentation vid praktiskt arbete.",
+  "kokningssätt": {
+    "källa_bild": 2,
+    "alternativ": [
+      "Ånga med övertryck",
+      "Ånga utan övertryck",
+      "Direkteld med övertryck",
+      "Direkteld utan övertryck"
+    ]
+  },
+  "delar": {
+    "källa_bild": 2,
+    "bildtext": "Tryckkokkittel, isärtagen",
+    "förteckning": [
+      { "nummer": 1, "namn": "Kittel" },
+      { "nummer": 2, "namn": "Lockpackning" },
+      { "nummer": 3, "namn": "Kokrör" },
+      { "nummer": 4, "namn": "Klokoppling 1 tum" },
+      { "nummer": 5, "namn": "Backventil" },
+      { "nummer": 6, "namn": "Ventilknopp med packning till säkerhetsventil" },
+      { "nummer": 7, "namn": "Ventilfjäder till säkerhetsventil" },
+      { "nummer": 8, "namn": "Lock" }
+    ]
+  },
+  "förberedelser": {
+    "källa_bild": 1,
+    "steg": [
+      "Montera säkerhetsventilens ventilknopp och packning på locket och lås fast ventilen med ventilfjädern på lockets insida.",
+      "Lyft ventilknoppen och kontrollera att den löper lätt i hålet samt hålls fast mot locket av fjädern.",
+      "Montera backventilen och klokopplingen på kokröret.",
+      "Lägg det som ska kokas i kitteln och sätt på locket.",
+      "Sätt tätningsringen på kokröret och montera kokröret i locket.",
+      "Sätt lockpackningen på plats och kläm fast den i kittelns spår."
+    ],
+    "varningar": [
+      "Backventilen ska alltid sitta i kokrörets övre del vid kokning. Kvarstående tryck i ångslangen kan orsaka brännskador när locket tas bort.",
+      "Lockpackningen får inte användas om en eller flera nitar saknas. Läckande ånga kan orsaka brännskador."
+    ]
+  },
+  "ånga_med_övertryck": {
+    "källa_bilder": [1, 2],
+    "steg": [
+      "Utför förberedelserna och anslut en ångslang mellan ett ånguttag på lågtryckspannan och kittelns kokrör.",
+      "Öppna ångventilen på lågtryckspannan och kontrollera om ånga läcker vid kittelns lock.",
+      "Om ånga läcker, stäng ångventilen och öppna den hastigt igen. Enligt förlagan kan det snabbt ökande trycket få locket att täta.",
+      "Om läckaget fortsätter, lyft locket mot packningen med klokopplingen tills läckaget upphör.",
+      "Om kitteln fortfarande inte blir tät, avbryt kokningen, låt den svalna och kontrollera kittel, lock och lockpackning.",
+      "När eventuellt läckage har åtgärdats, låt trycket stiga. Säkerhetsventilen ska öppna vid 50 kPa; håll ångtrycket i lågtryckspannan vid cirka 50 kPa under koktiden.",
+      "Stäng ångventilen på lågtryckspannan när kokningen ska avbrytas."
+    ],
+    "varningar": [
+      "Ångstrålröret får inte användas till matlagning.",
+      "Locket kan vara hett. Använd skyddshandskar vid hantering för att minska risken för brännskador."
+    ]
+  }
+}

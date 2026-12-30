@@ -1,1 +1,27 @@
-{}
+{
+  "titel": "Gradbeteckningar",
+  "källa": "Uppladdad bild 'Pasted Image 2' 2026-12-30 kl. 22:49",
+  "uniformer": [
+    "Fältuniform",
+    "Armén",
+    "Flottan",
+    "Amfibiekåren",
+    "Flygvapnet"
+  ],
+  "grader_i_bilden": [
+    {
+      "kategori": "Soldater och sjömän",
+      "grader": ["Menig", "Menig 1", "Menig 2", "Menig 3", "Menig 4", "Vicekorpral"]
+    },
+    {
+      "kategori": "Gruppbefäl",
+      "grader": ["Korpral", "Furir", "Överfurir", "Kadett"]
+    },
+    {
+      "kategori": "Specialistofficerare",
+      "grader": ["Sergeant", "Översergeant", "Fanjunkare", "Förvaltare", "Flottiljförvaltare eller regementsförvaltare"]
+    }
+  ],
+  "kadett": "Bilden beskriver kadett som en befälsgrad för officersaspiranter som genomgår utbildning och ännu inte har utnämnts till officer eller specialistofficer.",
+  "anmärkning": "Gradbeteckningarnas utseende varierar mellan uniformerna i bilden."
+}

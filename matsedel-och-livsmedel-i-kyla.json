@@ -1,1 +1,44 @@
-{}
+{
+  "titel": "Matsedel och livsmedel i kyla",
+  "anmärkning": "Uppgifterna är exempel ur uppladdat utbildningsmaterial och är inte kontrollerade mot aktuella instruktioner.",
+  "utskicksrapport": {
+    "källa": "Uppladdade bilder 2026-12-30 kl. 22:23, bild 8",
+    "fält": [
+      "Mottagare",
+      "Datum",
+      "Tidpunkt då varm mat packades",
+      "Antal portioner",
+      "Måltidsinnehåll per portion",
+      "Volym eller mängd per portion",
+      "Övrigt"
+    ],
+    "exempel_på_måltidsstandard": {
+      "frukost": [
+        "4 skivor mjukt bröd",
+        "2 paket margarin à 10 g",
+        "4 skivor ost à 10 g eller motsvarande",
+        "2 dl varm dryck"
+      ],
+      "lunch": [
+        "2 skivor mjukt bröd",
+        "1 skiva hårt bröd",
+        "1 paket margarin à 10 g",
+        "4 dl saft"
+      ],
+      "middag": [
+        "2 skivor mjukt bröd",
+        "1 skiva hårt bröd",
+        "1 paket margarin à 10 g",
+        "4 dl saft"
+      ],
+      "kvällsmål": [
+        "4 skivor mjukt bröd",
+        "2 paket margarin à 10 g",
+        "2 portioner smältost à 15 g",
+        "1 skiva leverpastej à 15 eller motsvarande",
+        "2 dl choklad"
+      ]
+    },
+    "anmärkning": "Enheten efter mängden leverpastej är inte läsbar i bilden och har inte antagits."
+  }
+}

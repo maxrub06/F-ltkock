@@ -1,0 +1,45 @@
+{
+  "titel": "Lågtryckspanna 101",
+  "anmärkning": "Uppgifterna kommer från uppladdat utbildningsmaterial och är inte kontrollerade mot aktuell materieldokumentation. Använd gällande instruktioner vid praktiskt arbete.",
+  "ångrum": {
+    "källa": "Uppladdade bilder 2026-12-30 kl. 22:29, bild 6",
+    "beskrivning": [
+      "Handboken beskriver påfyllning genom påfyllningsluckan före start och med handpumpen under drift. Om trycksatt vatten finns beskrivs påfyllning via back- och avstängningsventilen.",
+      "Handpumpens sugledning har en bottenventil. Enligt handboken kan sugledningen tas bort och ersättas med en ångslang.",
+      "Den fasta tryckledningen är kopplad till back- och avstängningsventilen, som hindrar ångtryck från att fortplanta sig till pumpen.",
+      "Tryckledningen övergår i en inre rörledning under manometern, med utlopp cirka 350 mm under pannans topp i det slutna rummet."
+    ]
+  },
+  "yttre_komponenter": {
+    "källa": "Uppladdade bilder 2026-12-30 kl. 22:29, bilder 6 och 7",
+    "delar": [
+      { "nummer": 1, "namn": "Ångventiler" },
+      { "nummer": 2, "namn": "Spjäll för reglering av drag vid vedeldning" },
+      { "nummer": 3, "namn": "Rökstos" },
+      { "nummer": 4, "namn": "Manometer" },
+      { "nummer": 5, "namn": "Back- och avstängningsventil" },
+      { "nummer": 6, "namn": "Tratt till spillvattenledning" },
+      { "nummer": 7, "namn": "Provanslutning" },
+      { "nummer": 8, "namn": "Påfyllningslucka" },
+      { "nummer": 9, "namn": "Klokoppling för anslutning av ångslang" },
+      { "nummer": 10, "namn": "Överströmningsventil" },
+      { "nummer": 11, "namn": "Vakuumventil" },
+      { "nummer": 12, "namn": "Säkerhetsventil" },
+      { "nummer": 13, "namn": "Ställ för kokrör och ångstrålrör" },
+      { "nummer": 14, "namn": "Avtappningsventil" },
+      { "nummer": 15, "namn": "Manlucka" },
+      { "nummer": 16, "namn": "Fästbeslag" },
+      { "nummer": 17, "namn": "Spillvattenledning" },
+      { "nummer": 18, "namn": "Tryckledning, fast" },
+      { "nummer": 19, "namn": "Redskapskrok för tillbehör" },
+      { "nummer": 20, "namn": "Tryckledning, löstagbar" },
+      { "nummer": 21, "namn": "Handpump" },
+      { "nummer": 22, "namn": "Utlopp spillvattenledning" },
+      { "nummer": 23, "namn": "Sugledning med bottenventil" },
+      { "nummer": 24, "namn": "Asklåda" },
+      { "nummer": 25, "namn": "Eldstadslucka" },
+      { "nummer": 26, "namn": "Bärhandtag" },
+      { "nummer": 27, "namn": "Vattenståndsställ" }
+    ]
+  }
+}

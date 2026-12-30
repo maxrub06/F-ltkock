@@ -1,0 +1,160 @@
+{
+  "titel": "HACCP och livsmedelsförvaring",
+  "anmärkning": "Uppgifterna återger uppladdat utbildningsmaterial och är inte kontrollerade mot aktuella regler. Följ gällande livsmedelsrutiner vid praktiskt arbete.",
+  "egenkontroll_och_haccp": {
+    "källa": "Uppladdade bilder 2026-12-30 kl. 22:29, bilder 1 och 5",
+    "punkter": [
+      "God hygienpraxis, GHP, utgör en grund för egenkontroll. När grundförutsättningarna är på plats kan en HACCP-analys göras utifrån verksamhetens typ och omfattning.",
+      "Faroanalysen går igenom möjliga mikrobiologiska, kemiska, fysikaliska och allergena faror för råvaror och tillverkningssteg.",
+      "HACCP står för Hazard Analysis and Critical Control Point och används för att identifiera risker och styra och kontrollera kritiska punkter i processen.",
+      "Livsmedelspersonal behöver utbildning i livsmedelssäkerhet och i de regler som gäller för arbetet.",
+      "Livsmedelsföretagaren ska säkerställa säker och korrekt märkt mat. Egenkontrollen ska vara skriftlig och dokumentera åtgärder och de kontroller som ska göras, när de ska göras och vem som ansvarar.",
+      "Handboken anger att egenkontrollen bör granskas genom interna revisioner minst årligen och revideras vid större förändringar, exempelvis nya risklivsmedel eller fler portioner.",
+      "Förlagan hänvisar till Livsmedelsverkets branschriktlinjer och EG-förordning 178/2002."
+    ],
+    "principer": [
+      "Identifiera faror genom en faroanalys.",
+      "Identifiera kritiska styrpunkter där kontroll behövs för att förebygga eller eliminera faror.",
+      "Fastställ gränsvärden för de kritiska styrpunkterna.",
+      "Övervaka de kritiska styrpunkterna.",
+      "Fastställ korrigerande åtgärder för när övervakningen visar att en kritisk styrpunkt inte är under kontroll.",
+      "Verifiera regelbundet att åtgärderna i principerna 1–5 fungerar effektivt.",
+      "Dokumentera att åtgärderna i principerna 1–6 tillämpas effektivt."
+    ]
+  },
+  "mikroorganismer_och_föroreningar": {
+    "källa": "Uppladdade bilder 2026-12-30 kl. 22:29, bilder 2–4",
+    "anmärkning": "Bilderna innehåller förenklade uppgifter om frysning, upphettning och sporer som inte räcker som säkra instruktioner. Temperaturer eller upprepade kokningar ska inte betraktas som en generell garanti för att all smitta, alla sporer eller alla toxiner har undanröjts. Kontrollera aktuella, godkända livsmedelsrutiner.",
+    "grundbegrepp": [
+      "Materialet tar upp bakterier, virus, svamp och mögel samt parasiter och skadedjur som relevanta vid livsmedelshantering.",
+      "Infektion beskrivs i materialet som att bakterier etablerar sig i tarmen. Vid toxinrelaterad sjukdom kan gifter som bildats vara en del av orsaken; vissa toxiner kan finnas kvar efter upphettning.",
+      "Hur sjuk en person blir kan påverkas av mängden och individuell känslighet. Inkubationstider skiljer sig mellan smittämnen.",
+      "Bakterietillväxt påverkas bland annat av temperatur, fukt, näring och tid.",
+      "Parasiter lever på eller i en annan organism och kan enligt materialet spridas via livsmedel eller vatten. Materialet nämner trikiner, fiskbinnikemask, spiralmask och bandmask.",
+      "Bakteriesporer kan överleva upphettning, och frysning garanterar inte att bakterier elimineras."
+    ],
+    "exempel": [
+      {
+        "namn": "Campylobacter",
+        "källa_bild": 4,
+        "sammanfattning": "Materialet nämner bland annat fjäderfän, andra djur, vatten och färskt kycklingkött som möjliga källor samt diarré, illamående och kräkningar som symtom. Det betonar handtvätt och rengöring av redskap efter hantering av rått kött och kyckling."
+      },
+      {
+        "namn": "EHEC",
+        "källa_bild": 4,
+        "sammanfattning": "Materialet nämner djur, förorenade livsmedel, människor och miljö som möjliga smittkällor. Blodig diarré och njurpåverkan nämns som möjliga följder; det betonar bland annat handtvätt och att undvika opastöriserad mjölk."
+      },
+      {
+        "namn": "Salmonella",
+        "källa_bild": 4,
+        "sammanfattning": "Materialet beskriver att smittan kan spridas via livsmedel och betonar noggrann upphettning."
+      },
+      {
+        "namn": "Vibrio",
+        "källa_bild": 3,
+        "sammanfattning": "Materialet beskriver en grupp vattenlevande bakterier, bland annat i bräckt vatten och kustnära miljöer, där vissa arter kan orsaka sjukdom. Illamående, diarré och magsmärtor nämns, liksom allvarligare förlopp."
+      },
+      {
+        "namn": "Bacillus cereus",
+        "källa_bild": 3,
+        "sammanfattning": "Materialet beskriver sporbildning och två former av toxinrelaterad sjukdom. Ris, pasta, potatis och nudlar nämns i samband med den ena formen; kräkningar eller diarré kan förekomma."
+      },
+      {
+        "namn": "Clostridium perfringens",
+        "källa_bild": 3,
+        "sammanfattning": "Materialet beskriver en sporbildande bakterie och uppmärksammar risker vid otillräcklig varmhållning, avsvalning och återupphettning, särskilt för soppor, grytor och stora volymer mat."
+      },
+      {
+        "namn": "Staphylococcus aureus",
+        "källa_bild": 3,
+        "sammanfattning": "Materialet beskriver att bakterien kan finnas på hud, i näsan och i sår samt överföras från händer till mat. Den kan bilda värmetåliga toxiner; illamående, kräkningar, magkramper och diarré nämns."
+      }
+    ]
+  },
+  "allmän_förvaring": {
+    "källa_bild": 6,
+    "punkter": [
+      "Vidta försiktighetsåtgärder så att livsmedel inte förorenas eller blir otjänliga, och använd utrustning och fordon som är lämpliga för förvaring och transport.",
+      "Håll olika slags livsmedel åtskilda och separera dem från gods som kan påverka användbarheten negativt.",
+      "Följ leverantörens förvaringsanvisningar på förpackningen.",
+      "När hållbarhetstiden har passerat ansvarar förbandet eller Försvarsmakten för bedömningen om varan kan användas eller ska kasseras.",
+      "Ha rutiner för hållbarhetsbedömning och bäst före-datum för egenlagad mat som kyls eller fryses, liksom för storpack av färska råvaror.",
+      "Extra känsliga råvaror med passerad sista förbrukningsdag ska kasseras.",
+      "Behåll livsmedel i leveransförpackningarna så länge som möjligt.",
+      "Livsmedel utan krav på särskild förvaringsmiljö förvaras täckta på läkt, trätrall, lastpallar eller minst 12 cm över underlaget.",
+      "Vid utomhusförvaring täcks både undersida och översida med presenning.",
+      "Vid risk för minusgrader ska vattenhaltiga livsmedel som grönsaker, frukt, potatis och rotfrukter förvaras frostfritt. Om uppvärmda utrymmen saknas kan exempelvis papper eller träull användas som skydd mot kyla.",
+      "Vid högre förbands livsmedelsplats, exempelvis trosskompani, marinbas, livsmedelstropp och flygbasenhet, används kylbil, kylsläp, kylcontainer, fryscontainer eller förrådscontainer för livsmedel med särskilda miljökrav.",
+      "Kontrollera kylande enheters funktion enligt egenkontrollen; förlagan hänvisar vidare till kapitel 3."
+    ]
+  },
+  "torrförvaring": {
+    "källa_bild": 6,
+    "punkter": [
+      "Förvaringen bör vara torr, välventilerad, skadedjurssäkrad och lätt att rengöra.",
+      "Temperaturen bör vara högst 20 °C och luftfuktigheten högst 60 procent."
+    ]
+  },
+  "temperaturer_vid_isolering_och_servering": {
+    "källa": "Uppladdade bilder 2026-12-30 kl. 22:23, bild 2",
+    "punkter": [
+      "Bildens riktvärde före isolering är en kärntemperatur på minst 72 °C, mätt i det livsmedel som har högst densitet.",
+      "Vid utspisning anges minst 60 °C för varm mat och högst 8 °C för kall mat."
+    ],
+    "anmärkning": "De små texterna i termometerdiagrammet är inte tillräckligt läsbara för att återges säkert."
+  },
+  "tid_och_temperatur": {
+    "källa": "Uppladdade bilder 2026-12-30 kl. 22:23, bild 3",
+    "punkter": [
+      "Tina frysta varor i upptiningskyl eller på avdelad plats i kyl, inte i rumstemperatur. Omfrysning får enligt handboken inte förekomma.",
+      "Kyl mat som ska kylförvaras snarast möjligt under former som underlättar nedkylningen, exempelvis i vida kärl med låg fyllnadsnivå. Handboken föredrar rostfritt framför plast och betonar att kontaminering ska undvikas.",
+      "Handboken anger att värmebehandlade livsmedel ska nå en kärntemperatur av 8 °C eller lägre inom fyra timmar efter att nedkylningen påbörjats.",
+      "I en förvaringsfrys ska infrysning normalt inte ske. Om det är nödvändigt anges högst 10 procent av frysens volym åt gången, med små förpackningar spridda i frysutrymmet.",
+      "Vid värmebehandling anges minst 60 °C kärntemperatur; vissa livsmedel, exempelvis kyckling, anges kräva 72 °C.",
+      "Tillredd mat varmhålls enligt handboken vid minst 60 °C. Varmhållning bör inte pågå längre än två timmar från färdiglagning till servering; näringsvärde, textur och smak kan försämras.",
+      "Varmhållen mat som inte serveras vid tillagningsplatsen ska vara märkt med tidpunkten då maten förpackades i isolerkärl eller motsvarande utrustning.",
+      "Handboken beskriver återuppvärmning som en hygienrisk om temperaturen är otillräcklig och anger över 72 °C i hela maträtten.",
+      "Färdig mat ska förpackas eller portioneras i ett utrymme där den inte kan kontamineras."
+    ]
+  },
+  "förvaring_och_återuppvärmning_i_fält": {
+    "källa": "Uppladdade bilder 2026-12-30 kl. 22:23, bild 4",
+    "punkter": [
+      "Bilden anger nedkylning till 8 °C eller lägre inom högst fyra timmar och märker detta med 'ej i fält'.",
+      "Frysförvaring anges som 'minst -18 °C' och märks med 'ej i fält'. Formuleringen återges som den står i bilden.",
+      "Bilden anger att mat aldrig återuppvärms i fält."
+    ],
+    "anmärkning": "Uppgiften om fältförhållanden har ett annat sammanhang än den allmänna uppgiften om återuppvärmning i handboken."
+  },
+  "föreskriftsutdrag_förvaring": {
+    "källa": "Uppladdade bilder 2026-12-30 kl. 22:23, bild 5",
+    "anmärkning": "Utdragets aktualitet och nuvarande giltighet har inte verifierats.",
+    "paragrafer": [
+      { "nummer": 18, "sammanfattning": "Rå köttfärs samt marinerad, gravad eller rökt fisk anges förvaras vid högst 4 °C. Färsk icke isad fisk anges till högst 2 °C. Sådana livsmedel får enligt utdraget inte hanteras i fält utan särskild utrustning för kylförvaring." },
+      { "nummer": 19, "sammanfattning": "Färdiglagad varm mat ska enligt utdraget varmhållas vid minst 60 °C, om möjligt högst två timmar. Återupphettning anges till över 72 °C och nedkylning av värmeberedd mat till 8 °C eller lägre inom fyra timmar." },
+      { "nummer": 20, "sammanfattning": "Utdraget ställer villkor för slakt och beredning av enstaka renar, kaniner eller fjäderfän för direkt konsumtion under särskilda fältövningar, bland annat interna instruktioner upprättade före övningen i samråd med Generalläkaren och hänsyn till angivna djurskyddsregler." },
+      { "nummer": 21, "sammanfattning": "Veterinär ska enligt utdraget kontrollera slaktkropp och organ samt bedöma om de lämpar sig för konsumtion. Vid slakt av ren ska veterinär även kontrollera det levande djuret och övervaka slaktprocessen." }
+    ]
+  },
+  "servering_av_tillagad_mat": {
+    "källa": "Uppladdade bilder 2026-12-30 kl. 22:23, bild 8",
+    "punkter": [
+      "Tillagad mat serveras vid en utspisningsplats av personal med minst den utbildningsnivå som anges i handbokens kapitel 1.3.",
+      "Rätt serveringsutrustning och möjlighet till handtvätt ska finnas.",
+      "Varmt vatten för diskning av utspisningskärl ska medföras till utspisningsplatsen.",
+      "Handboken förbjuder återuppvärmning av isolerad mat som har passerat den lägsta temperaturen 60 °C."
+    ]
+  },
+  "förvaring_i_fält": {
+    "källa_bild": 7,
+    "punkter": [
+      "Kylförvaring anges till högst 8 °C; mejeri och köttfärs till 4 °C och färsk fisk till 2 °C.",
+      "Tina frysta livsmedel på en särskild plats i kylen.",
+      "Förvara inte smutsiga grönsaker tillsammans med övriga livsmedel; separera dem i tid eller rum.",
+      "Kall mat, exempelvis sallad, anges till högst 8 °C.",
+      "Förvara kolonialvaror torrt och svalt.",
+      "Bilden anger att varor ska vara 10 cm ovanför golvet."
+    ],
+    "anmärkning": "Bilderna 6 och 7 anger olika mått för höjd över underlaget: minst 12 cm respektive 10 cm. Uppgifterna återges separat och är inte kontrollerade mot aktuella rutiner."
+  }
+}

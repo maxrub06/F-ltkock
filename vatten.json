@@ -1,0 +1,75 @@
+{
+  "titel": "Vatten",
+  "anmärkning": "Uppgifterna kommer från uppladdat utbildningsmaterial och är inte kontrollerade mot gällande regler eller lokala instruktioner. Använd aktuella, godkända rutiner vid vattenhantering och desinfektion.",
+  "dricksvatten_och_förvaring": {
+    "källa_bild": 8,
+    "punkter": [
+      "Förlagan anger att kommunalt dricksvatten är hälsomässigt säkert vid direkt förbrukning om inget annat anges.",
+      "Förlagan anger klordesinfektion vid förvaring längre än 24 timmar.",
+      "Ett ofullständigt stycke anger cirka 0,4–0,5 mg/l för vatten utan organiska föroreningar, men den föregående beräkningen finns inte med i bilden.",
+      "En anmärkning om H Prev med 2006 anger att dess klorberäkning ger cirka tio gånger högre koncentration aktivt klor när lösningen stabiliserats, förutsatt att vattnet inte innehåller organiska föroreningar."
+    ]
+  },
+  "lathund_vatten": {
+    "källa_bild": 9,
+    "anmärkning": "Detta är en återgivning av bildens lathund, inte en verifierad instruktion för praktisk användning.",
+    "chockklorering": [
+      "För en dunk på 25 liter anger bilden en blandning av 1 ml kalciumhypoklorit med angiven styrka 65–70 procent och 2 liter vatten. Dunken skakas och blandningen får verka i 30 minuter under upprepad skakning. Vätskan hälls sedan ut enligt förbandets hänvisning.",
+      "För dricksflaska 90 anger bilden att lösningen som blandats enligt ovan hälls i flaskan, som skakas och får verka i 30 minuter. Innehållet töms enligt förbandets hänvisning och flaskan sköljs en gång med rent vatten."
+    ],
+    "stödklorering_och_förvaring": [
+      "Bilden anger stödklorering när gränsvärdet 0,4–1,0 mg/l underskrids.",
+      "För en vattenbehållare på 1060 liter anger bilden en lösning av 0,5 liter vatten och 1 ml kalciumhypoklorit med angiven styrka 65–70 procent, som löses upp och töms i vattenbehållaren.",
+      "För en vattendunk på 25 liter anger bilden att 12,5 ml, beskrivet som en kapsyl, av lösningen enligt föregående punkt tillsätts i dunken.",
+      "Bilden anger att uppmätt klorhalt för tjänligt vatten ska ligga mellan 0,4 och 1,0 mg/l efter 30 minuter."
+    ]
+  },
+  "vattenrening_och_hygienvatten": {
+    "källa": "Uppladdade bilder 2026-12-30 kl. 22:23, bild 1",
+    "punkter": [
+      "Handboken anger att vatten för mat, dryck, disk, personlig hygien och sjukvårdsbehov ska filtreras och desinfekteras.",
+      "Vatten av dricksvattenkvalitet samt vatten för livsmedelsberedning, sjukvård och hygien benämns i handboken renat vatten.",
+      "Vid egen vattenproduktion under insats, på marinens fartyg eller genom en kontraktor kan logistiska eller andra skäl göra det svårt att genomföra de mikrobiologiska och kemiska kontroller som civil lagstiftning kräver.",
+      "Handboken nämner filtrering, omvänd osmos och UV-bestrålning som reningsmetoder. Vid ytterligare klordesinfektion anges 0,2–0,4 mg/l fritt klor.",
+      "Vid brist på dricksvatten kan hygienvatten för personlig hygien användas. Det ska vara hälsomässigt säkert för det avsedda ändamålet.",
+      "För hygienvatten anges normalt filtrering och desinfektion till minst 0,5 ppm fritt klor från reningssteget till användning.",
+      "Hygienvatten beskrivs som fritt från mikrobiella föroreningar, men inte garanterat fritt från kemiska föroreningar. För att fånga klorresistenta protozoer anges en filterstorlek omkring 1 µm."
+    ],
+    "anmärkning": "Uppgifterna gäller olika vattenkvaliteter och sammanhang. Jämför dem inte utan att kontrollera aktuell instruktion."
+  },
+  "egenkontroll": {
+    "källa": "Uppladdade bilder 2026-12-30 kl. 22:23, bild 1",
+    "punkter": [
+      "Vid produktion av dricksvatten och hygienvatten ska det enligt handboken finnas ett system för egenkontroll av framställning och hantering.",
+      "Kontrollen omfattar hela hanteringen från råvatten till slutanvändare och revideras när verksamheten ändras.",
+      "Förband som producerar vatten av dricksvattenkvalitet registrerar verksamheten hos Försvarsinspektören för hälsa och miljö, tidigare Generalläkaren.",
+      "Personal som hanterar dricksvatten ska ha utbildning om hantering, skötsel och underhåll av vattenreningsutrustning samt om egenkontroll."
+    ]
+  },
+  "föreskriftsutdrag_bild_22_23": {
+    "källa": "Uppladdade bilder 2026-12-30 kl. 22:23, bild 5",
+    "anmärkning": "Utdragets aktualitet har inte verifierats. Paragraf 24 syns bara delvis.",
+    "paragrafer": [
+      { "nummer": 22, "sammanfattning": "Generalläkaren får enligt utdraget besluta om särskild desinfektion av dricksvatten som används inom Försvarsmakten." },
+      { "nummer": 23, "sammanfattning": "Larm för pH, desinfektion och vid behov turbiditet ska vara kopplade till tjänstgörande personal. Personalen ska ha tillgång till en åtgärdsplan som upprättas och fastställs av verksamhetsutövaren." },
+      { "nummer": 24, "sammanfattning": "Den synliga delen behandlar säkerhetsbarriärer mot mikrobiologisk förorening vid beredning av dricksvatten från bergborrad brunn i berganläggning; resten av paragrafen är avskuren." }
+    ]
+  },
+  "föreskriftsutdrag": {
+    "källa_bild": 10,
+    "anmärkning": "Bilden anger ikraftträdande den 2 november 2012. Utdragets aktualitet och nuvarande giltighet har inte verifierats.",
+    "paragrafer": [
+      { "nummer": 25, "sammanfattning": "Livsmedelsföretagare ska ha rutiner för egenkontroll av vattenverk och distributionsanläggning, med uppgifter om dygnsvolym samt undersökta mikrobiologiska och kemiska parametrar, frekvens och provtagningspunkter enligt den angivna dricksvattenföreskriften." },
+      { "nummer": 26, "sammanfattning": "UV-desinfektion får användas i vattenverk efter filtrering. Även vatten som genomgått evaporering eller hyperfiltrering, omvänd osmos, ska desinficeras för att hindra mikrobtillväxt vid lagring och transport." },
+      { "nummer": 27, "sammanfattning": "För vattenverk och distributionsanläggningar gäller de angivna dricksvattenföreskrifterna; provtagningsfrekvensen hänvisas till bilaga 3 avsnitt C tabell II." },
+      { "nummer": 28, "sammanfattning": "Vid användning av natrium- eller kalciumhypoklorit ska fritt kloröverskott enligt utdraget vara minst 0,2 mg/l efter 30 minuters kontakttid." },
+      { "nummer": 29, "sammanfattning": "Vid desinfektion genom kokning ska vattnet enligt utdraget koka kraftigt i minst två minuter." },
+      { "nummer": 30, "sammanfattning": "Generalläkaren får enligt utdraget medge undantag från föreskrifterna." }
+    ],
+    "ikraftträdande": "2012-11-02",
+    "upphävda_enligt_utdraget": [
+      "Generalläkarens föreskrifter FFS 1998:11 om livsmedelskontroll inom Försvarsmakten",
+      "Generalläkarens föreskrifter FIB 1998:6 om slaktutbildning inom Försvarsmakten"
+    ]
+  }
+}
