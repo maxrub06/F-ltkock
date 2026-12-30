@@ -179,9 +179,15 @@ body[data-page="menu"] .site-header { grid-template-columns: minmax(0, 1fr) auto
 .xp-caption { margin: 6px 0 0; color: var(--muted); font: 500 12px var(--condensed); letter-spacing: 1.5px; }
 
 .mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.mode-card { display: flex; min-height: 178px; flex-direction: column; padding: 18px; }
+.mode-card { position: relative; display: flex; min-height: 178px; flex-direction: column; padding: 18px; scroll-margin-top: 100px; }
 .mode-card .mode-number { color: var(--gold); font: 700 12px var(--condensed); letter-spacing: 2px; }
+.favorite-toggle { position: absolute; top: 8px; right: 8px; display: grid; width: 30px; height: 30px; place-items: center; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+.favorite-toggle::before { position: absolute; inset: -6px 0 0; content: ""; }
+.favorite-toggle[aria-pressed="true"] { color: var(--gold); }
+.favorite-toggle[aria-pressed="false"]:focus-visible { outline-color: var(--olive); }
+.favorite-toggle:disabled { opacity: .58; cursor: not-allowed; }
 .mode-card h3 { margin: 9px 0 6px; font: 400 25px/1.05 var(--display); }
+.favorites-grid .mode-number, .favorites-grid h3 { overflow-wrap: anywhere; }
 .mode-card p { margin: 0 0 16px; color: var(--muted); line-height: 1.45; }
 .mode-card .button { margin-top: auto; align-self: flex-start; }
 .notice { margin: 20px 0 0; padding: 14px 16px; border-left: 4px solid var(--gold); background: rgb(229 184 23 / 8%); color: #d0d1bf; line-height: 1.5; }

@@ -129,6 +129,13 @@ const homeguardGames = [
   { title: "Vapentjänst", detail: "Repetera grundläggande vapentjänst.", number: "HEMVÄRN · VAPEN" }
 ];
 
+const favoriteCourses = {
+  volunteer: { title: "Grundläggande soldatutbildning för frivilliga", href: "försvaret.html", games: volunteerGames },
+  gk: { title: "GK Fältkock", href: "gkfältkock.html", games },
+  winter: { title: "Vinterutbildning fältkock", href: "vinterutbildningfältkock.html", games: winterGames },
+  homeguard: { title: "Hemvärnets introduktionsutbildning", href: "hemvarnets-introduktionsutbildning.html", games: homeguardGames }
+};
+
 const pages = {
   home: { title: "FÄLTKOCK", kicker: "PLUGGHJÄLP · LÄGET" },
   menu: { title: "VÄLJ UTBILDNING", kicker: "FÄLTKOCK" },
@@ -143,6 +150,7 @@ const page = document.body.dataset.page || "home";
 const app = document.querySelector("#app");
 const storedSettings = readStored("faltkock-settings", {});
 const savedProgress = readStored("faltkock-progress", {});
+let favorites = page === "menu" || favoriteCourses[page] ? readFavorites() : new Set();
 let totalXp = Number.isSafeInteger(savedProgress.totalXp) && savedProgress.totalXp > 0 ? savedProgress.totalXp : 0;
 const awardedXpKeys = new Set(Array.isArray(savedProgress.awardedKeys) ? savedProgress.awardedKeys.filter((key) => typeof key === "string") : []);
 
@@ -153,6 +161,44 @@ function readStored(key, fallback) {
   } catch {
     return fallback;
   }
+}
+
+function readFavorites() {
+  try {
+    const stored = localStorage.getItem("faltkock-favorites");
+    const values = stored === null ? [] : JSON.parse(stored);
+    if (!Array.isArray(values) || !values.every((value) => typeof value === "string")) {
+      throw new Error("Ogiltigt favoritformat");
+    }
+    return new Set(values);
+  } catch (error) {
+    console.error("Kunde inte läsa favoriter", error);
+    window.alert("Favoriterna kunde inte läsas. Kontrollera webbläsarens lagring.");
+    return null;
+  }
+}
+
+function favoriteButton(title) {
+  const key = `${page}:${title}`;
+  const selected = favorites?.has(key) || false;
+  return `<button class="favorite-toggle" type="button" data-favorite="${escapeHtml(key)}" aria-label="Favorit: ${escapeHtml(title)}" aria-pressed="${selected}"${favorites === null ? " disabled" : ""}>${selected ? "★" : "☆"}</button>`;
+}
+
+function favoritesSection() {
+  if (!favorites || favorites.size === 0) return "";
+  const cards = Object.entries(favoriteCourses).flatMap(([coursePage, course]) =>
+    course.games.flatMap((game, index) => favorites.has(`${coursePage}:${game.title}`)
+      ? [`<article class="mode-card">
+          <span class="mode-number">${escapeHtml(course.title)}</span>
+          <h3>${escapeHtml(game.title)}</h3>
+          <a class="button secondary small" href="${escapeHtml(course.href)}#mode-${index + 1}">Visa spelläge <span aria-hidden="true">→</span></a>
+        </article>`]
+      : [])
+  ).join("");
+  return cards ? `<section aria-labelledby="favorites-title">
+    <div class="section-heading"><h2 id="favorites-title">Favoriter</h2></div>
+    <div class="mode-grid favorites-grid">${cards}</div>
+  </section>` : "";
 }
 
 function isValidRankConfig(config) {
@@ -340,6 +386,7 @@ function menuPage() {
           <span class="button small light">Gå in <span aria-hidden="true">→</span></span>
         </a>
       </div>
+      ${favoritesSection()}
       <section class="panel account-panel" aria-labelledby="account-title">
         <div><h2 id="account-title">Mitt konto</h2><p>Konto och synk mellan enheter aktiveras när serveranslutning finns.</p></div>
         <a class="button secondary" href="inställningar.html#konto">Konto och inställningar</a>
@@ -348,8 +395,8 @@ function menuPage() {
 }
 
 function gkPage() {
-  const cards = games.map((game, index) => `<article class="mode-card">
-    <span class="mode-number">${String(index + 1).padStart(2, "0")} &nbsp;·&nbsp; ${game.number}</span>
+  const cards = games.map((game, index) => `<article class="mode-card" id="mode-${index + 1}">
+    <span class="mode-number">${String(index + 1).padStart(2, "0")} &nbsp;·&nbsp; ${game.number}</span>${favoriteButton(game.title)}
     <h3>${game.title}</h3>
     <p>${game.detail}</p>
     <button class="button secondary small" type="button" data-mode="${escapeHtml(game.title)}">Öppna spelläge <span aria-hidden="true">→</span></button>
@@ -372,8 +419,8 @@ function volunteerPage() {
     const gameButton = game.title === "CABCDE"
       ? `<button class="button secondary small" type="button" data-cabcde>Öppna spelläge <span aria-hidden="true">→</span></button>`
       : `<button class="button secondary small" type="button" data-mode="${escapeHtml(game.title)}">Öppna spelläge <span aria-hidden="true">→</span></button>`;
-    return `<article class="mode-card">
-    <span class="mode-number">${String(index + 1).padStart(2, "0")} &nbsp;·&nbsp; ${game.category}</span>
+    return `<article class="mode-card" id="mode-${index + 1}">
+    <span class="mode-number">${String(index + 1).padStart(2, "0")} &nbsp;·&nbsp; ${game.category}</span>${favoriteButton(game.title)}
     <h3>${game.title}</h3>
     <p>Övningsmaterial inväntar frågor och facit.</p>
     ${gameButton}
@@ -416,8 +463,8 @@ function otherCoursePage(courseTitle, courseKicker, description) {
 }
 
 function winterPage() {
-  const cards = winterGames.map((game, index) => `<article class="mode-card">
-    <span class="mode-number">${String(index + 1).padStart(2, "0")} &nbsp;·&nbsp; ${game.number}</span>
+  const cards = winterGames.map((game, index) => `<article class="mode-card" id="mode-${index + 1}">
+    <span class="mode-number">${String(index + 1).padStart(2, "0")} &nbsp;·&nbsp; ${game.number}</span>${favoriteButton(game.title)}
     <h3>${game.title}</h3>
     <p>${game.detail}</p>
     <button class="button secondary small" type="button" data-mode="${escapeHtml(game.title)}">Öppna spelläge <span aria-hidden="true">→</span></button>
@@ -436,8 +483,8 @@ function winterPage() {
 }
 
 function homeguardPage() {
-  const cards = homeguardGames.map((game, index) => `<article class="mode-card">
-    <span class="mode-number">${String(index + 1).padStart(2, "0")} &nbsp;·&nbsp; ${game.number}</span>
+  const cards = homeguardGames.map((game, index) => `<article class="mode-card" id="mode-${index + 1}">
+    <span class="mode-number">${String(index + 1).padStart(2, "0")} &nbsp;·&nbsp; ${game.number}</span>${favoriteButton(game.title)}
     <h3>${game.title}</h3>
     <p>${game.detail}</p>
     <button class="button secondary small" type="button" data-mode="${escapeHtml(game.title)}">Öppna spelläge <span aria-hidden="true">→</span></button>
@@ -511,6 +558,29 @@ const pageContent = {
 app.innerHTML = `${header()}${(pageContent[page] || homePage)()}`;
 bindRankImages();
 loadRankConfig();
+
+document.querySelectorAll("[data-favorite]").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (!favorites) return;
+    const key = button.dataset.favorite;
+    const updated = new Set(favorites);
+    if (updated.has(key)) updated.delete(key);
+    else updated.add(key);
+
+    try {
+      localStorage.setItem("faltkock-favorites", JSON.stringify([...updated]));
+    } catch (error) {
+      console.error("Kunde inte spara favoriter", error);
+      window.alert("Favoriten kunde inte sparas. Kontrollera webbläsarens lagring.");
+      return;
+    }
+
+    favorites = updated;
+    const selected = favorites.has(key);
+    button.setAttribute("aria-pressed", String(selected));
+    button.textContent = selected ? "★" : "☆";
+  });
+});
 
 document.querySelector("[data-back]")?.addEventListener("click", () => {
   if (window.history.length > 1) window.history.back();
@@ -646,6 +716,7 @@ document.querySelectorAll("[data-setting]").forEach((control) => {
   control.addEventListener("change", () => {
     storedSettings[control.dataset.setting] = control.type === "checkbox" ? control.checked : Number(control.value);
     saveSettings();
+    if (control.dataset.setting === "sound" && control.checked) playButtonSound();
   });
 });
 
@@ -732,16 +803,22 @@ function playCabcdeFeedback(correct) {
 
 const buttonSoundSelector = "button, a[href], [role=\"button\"], input[type=\"button\"], input[type=\"submit\"], input[type=\"checkbox\"], input[type=\"radio\"], input[type=\"range\"], select, summary";
 
-function isButtonSoundTarget(target) {
-  return target instanceof Element && !target.closest("[data-cabcde-answer]") && target.closest(buttonSoundSelector);
+function isButtonSoundTarget(target, includeLabel = false) {
+  if (!(target instanceof Element) || target.closest("[data-cabcde-answer]")) return false;
+  return target.closest(buttonSoundSelector) || (includeLabel && target.closest("label")?.control?.matches(buttonSoundSelector));
 }
 
 document.addEventListener("pointerdown", (event) => {
-  if (event.button !== 0 || !isButtonSoundTarget(event.target)) return;
+  if (event.button !== 0 || !isButtonSoundTarget(event.target, true)) return;
   playButtonSound();
 });
 
 document.addEventListener("click", (event) => {
   if (event.detail !== 0 || !isButtonSoundTarget(event.target)) return;
+  playButtonSound();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (!event.target.matches?.('input[type="range"]') || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)) return;
   playButtonSound();
 });
