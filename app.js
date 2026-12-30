@@ -312,7 +312,7 @@ function homePage() {
 }
 
 function menuPage() {
-  return `<main class="shell" id="kurser" aria-labelledby="courses-title">
+  return `<main class="shell mode-menu-page" id="kurser" aria-labelledby="courses-title">
       <div class="section-heading"><h2 id="courses-title">Välj utbildning</h2></div>
       <div class="course-grid">
         <a class="course-card course-card--volunteer" href="försvaret.html">
@@ -354,12 +354,11 @@ function gkPage() {
     <p>${game.detail}</p>
     <button class="button secondary small" type="button" data-mode="${escapeHtml(game.title)}">Öppna spelläge <span aria-hidden="true">→</span></button>
   </article>`).join("");
-  return `<main class="shell">
+  return `<main class="shell mode-menu-page">
     <div class="page-heading"><p class="eyebrow">Del 2 · Inför slutprovet</p><h1>GK Fältkock</h1><p>Välj ett område att repetera. Övningarna fylls med kursmaterial när frågorna och facit är klara.</p></div>
     ${profileStrip()}
     <div class="section-heading"><h2>Spellägen</h2></div>
     <section class="mode-grid" aria-label="Spellägen">${cards}</section>
-    <p class="notice">CABCDE ger 10 XP per rätt steg. Övriga spellägen fungerar likadant.</p>
     <dialog id="mode-dialog" aria-labelledby="dialog-title">
       <p class="eyebrow">Övningsmaterial saknas</p><h2 id="dialog-title"></h2>
       <p>Det här spelläget väntar på frågor och facit. Inga poäng delas ut innan innehållet är på plats.</p>
@@ -380,12 +379,11 @@ function volunteerPage() {
     ${gameButton}
   </article>`;
   }).join("");
-  return `<main class="shell volunteer-page">
+  return `<main class="shell mode-menu-page volunteer-page">
     <div class="page-heading"><p class="eyebrow">Del 1 · Frivilligutbildning</p><h1>Grundläggande soldatutbildning för frivilliga</h1><p>Välj ett område att repetera.</p></div>
     ${profileStrip()}
     <div class="section-heading"><h2>Spellägen</h2></div>
     <section class="mode-grid" aria-label="Spellägen">${cards}</section>
-    <p class="notice">Spellägena är förberedda.</p>
     <dialog id="mode-dialog" aria-labelledby="dialog-title">
       <p class="eyebrow">Övningsmaterial saknas</p><h2 id="dialog-title"></h2>
       <p>Det här spelläget väntar på frågor och facit. Inga poäng delas ut innan innehållet är på plats.</p>
@@ -424,7 +422,7 @@ function winterPage() {
     <p>${game.detail}</p>
     <button class="button secondary small" type="button" data-mode="${escapeHtml(game.title)}">Öppna spelläge <span aria-hidden="true">→</span></button>
   </article>`).join("");
-  return `<main class="shell">
+  return `<main class="shell mode-menu-page">
     <div class="page-heading"><p class="eyebrow">Del 3 · Vinterutbildning</p><h1>Vinterutbildning fältkock</h1><p>Välj ett område att repetera. Övningarna fylls med kursmaterial när frågorna och facit är klara.</p></div>
     ${profileStrip()}
     <div class="section-heading"><h2>Spellägen</h2></div>
@@ -444,7 +442,7 @@ function homeguardPage() {
     <p>${game.detail}</p>
     <button class="button secondary small" type="button" data-mode="${escapeHtml(game.title)}">Öppna spelläge <span aria-hidden="true">→</span></button>
   </article>`).join("");
-  return `<main class="shell">
+  return `<main class="shell mode-menu-page">
     <div class="page-heading"><p class="eyebrow">Del 4 · Hemvärnet</p><h1>Hemvärnets introduktionsutbildning</h1><p>Välj ett område att repetera. Övningarna fylls med kursmaterial när frågorna och facit är klara.</p></div>
     ${profileStrip()}
     <div class="section-heading"><h2>Spellägen</h2></div>

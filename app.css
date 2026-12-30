@@ -74,6 +74,7 @@ button { color: inherit; }
 .header-link:hover, .text-link:hover { color: var(--gold-light); }
 
 .shell { width: min(100% - 40px, 1060px); margin: 0 auto; padding: 32px 0 72px; }
+.mode-menu-page { padding-bottom: 20px; }
 .hero {
   display: flex;
   min-height: min(620px, calc(100svh - 84px));
@@ -131,7 +132,7 @@ button { color: inherit; }
 .course-card p { margin: 12px 0 22px; color: #c1c6b5; line-height: 1.5; }
 .course-card .button { margin-top: auto; align-self: flex-start; }
 .course-index { margin-left: auto; color: var(--gold); font: 700 15px var(--condensed); letter-spacing: 2px; }
-.account-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; margin: 32px 0 0; padding: 22px; }
+.account-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; margin: 16px 0 0; padding: 22px; }
 .account-panel h2, .panel h2 { margin: 0 0 7px; font: 700 24px var(--body); }
 .account-panel p, .panel p { margin: 0; color: #c1c6b5; line-height: 1.5; }
 
@@ -253,6 +254,7 @@ dialog .button { margin-top: 10px; }
   .brand strong { font-size: 18px; }
   .brand-kicker { font-size: 10px; letter-spacing: 1.5px; }
   .shell { width: min(100% - 36px, 560px); padding-top: 26px; }
+  .mode-menu-page { padding-bottom: 18px; }
   .hero { min-height: calc(100svh - 72px); padding-bottom: 36px; }
   .hero-topline { font-size: 11px; letter-spacing: 2px; }
   .hero-mark { font-size: clamp(54px, 13vw, 78px); }
@@ -261,7 +263,7 @@ dialog .button { margin-top: 10px; }
   .course-grid { grid-template-columns: 1fr; gap: 12px; }
   .course-card { min-height: 200px; padding: 19px; }
   .course-card h3 { font-size: 30px; }
-  .account-panel { grid-template-columns: 1fr; }
+  .account-panel { grid-template-columns: 1fr; margin-top: 12px; }
   .account-panel .button { width: 100%; }
   .settings-layout { grid-template-columns: 1fr; }
   .rank-up-toast { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); left: 16px; max-width: none; text-align: center; }
@@ -269,6 +271,7 @@ dialog .button { margin-top: 10px; }
 
 @media (max-width: 430px) {
   .shell { width: calc(100% - 32px); }
+  .mode-menu-page { padding-bottom: 16px; }
   .header-actions .header-link { display: none; }
   .page-heading h1 { font-size: 35px; }
   .mode-grid { grid-template-columns: 1fr; }
