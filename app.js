@@ -340,8 +340,7 @@ function header() {
       <strong>${current.title}</strong>
     ${page === "menu" ? "</div>" : "</a>"}
     <nav class="header-actions" aria-label="Huvudmeny">
-      ${page === "menu" ? "" : '<a class="home-button" href="meny.html" aria-label="Utbildningsmeny">⌂</a>'}
-      <a class="header-link" href="inställningar.html">Inställningar</a>
+      ${page === "menu" ? '<a class="home-button" href="inställningar.html" aria-label="Inställningar">⚙</a>' : '<a class="home-button" href="meny.html" aria-label="Utbildningsmeny">⌂</a><a class="header-link" href="inställningar.html">Inställningar</a>'}
     </nav>
   </header>`;
 }
@@ -387,10 +386,6 @@ function menuPage() {
         </a>
       </div>
       ${favoritesSection()}
-      <section class="panel account-panel" aria-labelledby="account-title">
-        <div><h2 id="account-title">Mitt konto</h2><p>Konto och synk mellan enheter aktiveras när serveranslutning finns.</p></div>
-        <a class="button secondary" href="inställningar.html#konto">Konto och inställningar</a>
-      </section>
   </main>`;
 }
 
