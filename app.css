@@ -235,7 +235,7 @@ dialog::backdrop { background: rgb(0 0 0 / 72%); backdrop-filter: blur(3px); }
 dialog h2 { margin: 0 0 9px; font: 400 29px/1.1 var(--display); }
 dialog p { color: #c1c6b5; line-height: 1.5; }
 dialog .button { margin-top: 10px; }
-#cabcde-dialog { padding: 0; overflow-y: auto; background-color: var(--night); background-image: repeating-linear-gradient(0deg, rgb(255 255 255 / 1.4%) 0 1px, transparent 1px 5px); }
+#cabcde-dialog, #mode-dialog { padding: 0; overflow-y: auto; background-color: var(--night); background-image: repeating-linear-gradient(0deg, rgb(255 255 255 / 1.4%) 0 1px, transparent 1px 5px); }
 .cabcde-game-header { grid-template-columns: 52px minmax(0, 1fr) 64px; padding: 12px 20px; }
 .cabcde-header-progress { color: var(--gold-light); font: 700 12px var(--condensed); letter-spacing: 1px; text-align: center; }
 .cabcde-content { padding: 20px 26px 26px; }
@@ -247,16 +247,22 @@ dialog .button { margin-top: 10px; }
 .cabcde-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .cabcde-answers .button { width: 100%; min-height: 48px; margin: 0; white-space: normal; }
 .cabcde-feedback { min-height: 24px; margin: 12px 0 0; font-weight: 700; }
+.cabcde-feedback:empty { min-height: 0; margin: 0; }
 .cabcde-feedback.is-correct { color: #a9d788; }
 .cabcde-feedback.is-incorrect { color: #e7a08a; }
+.json-game-figure { margin: 0 0 14px; }
+.json-game-figure img { display: block; max-width: 100%; height: auto; margin: auto; }
+.json-game-figure img.json-game-rank-image { width: auto; height: 160px; }
+.json-game-figure figcaption { margin-top: 6px; color: var(--muted); font-size: 12px; text-align: center; }
+.json-game-answers .button { min-width: 0; overflow-wrap: anywhere; }
 :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
 
 @media (max-width: 760px) {
   .site-header { grid-template-columns: 46px minmax(0, 1fr) auto; gap: 10px; min-height: 72px; padding: 10px 16px; }
   .intro-header { min-height: 54px; padding: 14px 16px; }
-  #cabcde-dialog[open] { position: fixed; inset: 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; }
+  #cabcde-dialog[open], #mode-dialog[open] { position: fixed; inset: 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; }
   .cabcde-game-header { grid-template-columns: 46px minmax(0, 1fr) 46px; gap: 10px; padding: 10px 16px; }
-  .cabcde-content { padding: 20px 16px calc(24px + env(safe-area-inset-bottom)); }
+  .cabcde-content { padding: 20px 16px calc(16px + env(safe-area-inset-bottom)); }
   .icon-button, .home-button { width: 46px; height: 46px; }
   .header-link { padding: 8px; font-size: 12px; }
   .brand strong { font-size: 18px; }

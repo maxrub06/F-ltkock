@@ -394,6 +394,23 @@ function menuPage() {
   </main>`;
 }
 
+function modeDialog() {
+  return `<dialog id="mode-dialog" aria-labelledby="dialog-title">
+    <header class="site-header cabcde-game-header">
+      <button class="icon-button" type="button" data-close aria-label="Avsluta spelläget">‹</button>
+      <div class="brand">
+        <span class="brand-kicker" id="mode-course"></span>
+        <strong id="dialog-title"></strong>
+      </div>
+      <span class="cabcde-header-progress" id="mode-progress" aria-live="polite"></span>
+    </header>
+    <div class="cabcde-content">
+      <p class="eyebrow" id="mode-label"></p>
+      <div id="mode-content"></div>
+    </div>
+  </dialog>`;
+}
+
 function gkPage() {
   const cards = games.map((game, index) => `<article class="mode-card" id="mode-${index + 1}">
     <span class="mode-number">${String(index + 1).padStart(2, "0")} &nbsp;·&nbsp; ${game.number}</span>${favoriteButton(game.title)}
@@ -402,15 +419,11 @@ function gkPage() {
     <button class="button secondary small" type="button" data-mode="${escapeHtml(game.title)}">Öppna spelläge <span aria-hidden="true">→</span></button>
   </article>`).join("");
   return `<main class="shell mode-menu-page">
-    <div class="page-heading"><p class="eyebrow">Del 2 · Inför slutprovet</p><h1>GK Fältkock</h1><p>Välj ett område att repetera. Övningarna fylls med kursmaterial när frågorna och facit är klara.</p></div>
+    <div class="page-heading"><p class="eyebrow">Del 2 · Inför slutprovet</p><h1>GK Fältkock</h1><p>Välj ett område att repetera. Övningarna är baserade på kursmaterial.</p></div>
     ${profileStrip()}
     <div class="section-heading"><h2>Spellägen</h2></div>
     <section class="mode-grid" aria-label="Spellägen">${cards}</section>
-    <dialog id="mode-dialog" aria-labelledby="dialog-title">
-      <p class="eyebrow">Övningsmaterial saknas</p><h2 id="dialog-title"></h2>
-      <p>Det här spelläget väntar på frågor och facit. Inga poäng delas ut innan innehållet är på plats.</p>
-      <button class="button" type="button" data-close>Stäng</button>
-    </dialog>
+    ${modeDialog()}
   </main>`;
 }
 
@@ -427,15 +440,11 @@ function volunteerPage() {
   </article>`;
   }).join("");
   return `<main class="shell mode-menu-page volunteer-page">
-    <div class="page-heading"><p class="eyebrow">Del 1 · Frivilligutbildning</p><h1>Grundläggande soldatutbildning för frivilliga</h1><p>Välj ett område att repetera.</p></div>
+    <div class="page-heading"><p class="eyebrow">Del 1 · Frivilligutbildning</p><h1>Grundläggande soldatutbildning för frivilliga</h1><p>Välj ett område att repetera. Övningarna är baserade på kursmaterial.</p></div>
     ${profileStrip()}
     <div class="section-heading"><h2>Spellägen</h2></div>
     <section class="mode-grid" aria-label="Spellägen">${cards}</section>
-    <dialog id="mode-dialog" aria-labelledby="dialog-title">
-      <p class="eyebrow">Övningsmaterial saknas</p><h2 id="dialog-title"></h2>
-      <p>Det här spelläget väntar på frågor och facit. Inga poäng delas ut innan innehållet är på plats.</p>
-      <button class="button" type="button" data-close>Stäng</button>
-    </dialog>
+    ${modeDialog()}
     <dialog id="cabcde-dialog" aria-labelledby="cabcde-title">
       <header class="site-header cabcde-game-header">
         <button class="icon-button" type="button" data-close-cabcde aria-label="Avsluta CABCDE-spelet">‹</button>
@@ -470,15 +479,11 @@ function winterPage() {
     <button class="button secondary small" type="button" data-mode="${escapeHtml(game.title)}">Öppna spelläge <span aria-hidden="true">→</span></button>
   </article>`).join("");
   return `<main class="shell mode-menu-page">
-    <div class="page-heading"><p class="eyebrow">Del 3 · Vinterutbildning</p><h1>Vinterutbildning fältkock</h1><p>Välj ett område att repetera. Övningarna fylls med kursmaterial när frågorna och facit är klara.</p></div>
+    <div class="page-heading"><p class="eyebrow">Del 3 · Vinterutbildning</p><h1>Vinterutbildning fältkock</h1><p>Välj ett område att repetera. Övningarna är baserade på kursmaterial.</p></div>
     ${profileStrip()}
     <div class="section-heading"><h2>Spellägen</h2></div>
     <section class="mode-grid" aria-label="Spellägen">${cards}</section>
-    <dialog id="mode-dialog" aria-labelledby="dialog-title">
-      <p class="eyebrow">Övningsmaterial saknas</p><h2 id="dialog-title"></h2>
-      <p>Det här spelläget väntar på frågor och facit. Inga poäng delas ut innan innehållet är på plats.</p>
-      <button class="button" type="button" data-close>Stäng</button>
-    </dialog>
+    ${modeDialog()}
   </main>`;
 }
 
@@ -490,15 +495,11 @@ function homeguardPage() {
     <button class="button secondary small" type="button" data-mode="${escapeHtml(game.title)}">Öppna spelläge <span aria-hidden="true">→</span></button>
   </article>`).join("");
   return `<main class="shell mode-menu-page">
-    <div class="page-heading"><p class="eyebrow">Del 4 · Hemvärnet</p><h1>Hemvärnets introduktionsutbildning</h1><p>Välj ett område att repetera. Övningarna fylls med kursmaterial när frågorna och facit är klara.</p></div>
+    <div class="page-heading"><p class="eyebrow">Del 4 · Hemvärnet</p><h1>Hemvärnets introduktionsutbildning</h1><p>Välj ett område att repetera. Övningarna är baserade på kursmaterial.</p></div>
     ${profileStrip()}
     <div class="section-heading"><h2>Spellägen</h2></div>
     <section class="mode-grid" aria-label="Spellägen">${cards}</section>
-    <dialog id="mode-dialog" aria-labelledby="dialog-title">
-      <p class="eyebrow">Övningsmaterial saknas</p><h2 id="dialog-title"></h2>
-      <p>Det här spelläget väntar på frågor och facit. Inga poäng delas ut innan innehållet är på plats.</p>
-      <button class="button" type="button" data-close>Stäng</button>
-    </dialog>
+    ${modeDialog()}
   </main>`;
 }
 
@@ -518,7 +519,6 @@ function settingsPage() {
   const name = escapeHtml(storedSettings.name || "Spelare");
   const checked = (key, fallback = false) => (storedSettings[key] ?? fallback) ? "checked" : "";
   const volume = Number.isFinite(storedSettings.volume) ? storedSettings.volume : 60;
-  const musicVolume = Number.isFinite(storedSettings.musicVolume) ? storedSettings.musicVolume : 75;
   return `<main class="shell mode-menu-page">
     <div class="page-heading"><p class="eyebrow">Fältkock</p><h1>Inställningar</h1></div>
     <div class="settings-layout">
@@ -530,16 +530,10 @@ function settingsPage() {
         </section>
         <section class="panel" style="margin-top: 18px" aria-labelledby="prefs-heading">
           <div class="panel-heading"><h2 id="prefs-heading">Preferenser</h2><p>Valen sparas lokalt i webbläsaren.</p></div>
-          <div class="setting-row"><div><label for="simple-mode">Enkel inlärning</label><span class="setting-description">Korta avsnitt och enklare frågor.</span></div><label class="switch"><input id="simple-mode" type="checkbox" data-setting="simpleMode" ${checked("simpleMode")}><span></span></label></div>
           <div class="setting-row"><div><label for="sound">Knappljud</label><span class="setting-description">Kort ljud vid tryck på knappar och kurskort.</span></div><label class="switch"><input id="sound" type="checkbox" data-setting="sound" ${checked("sound", true)}><span></span></label></div>
           <div class="setting-row"><div><label for="volume">Volym</label><span class="setting-description">Allt ljud i appen.</span></div><input class="range-control" id="volume" type="range" min="0" max="100" value="${volume}" data-setting="volume" aria-label="Volym"></div>
-          <div class="setting-row"><div><label for="music">Musik i spelen</label><span class="setting-description">Musik är avstängd tills spelinnehåll finns.</span></div><label class="switch"><input id="music" type="checkbox" data-setting="music" ${checked("music")}><span></span></label></div>
-          <div class="setting-row"><div><label for="music-volume">Musikvolym</label><span class="setting-description">Volymnivå för spelmusik.</span></div><input class="range-control" id="music-volume" type="range" min="0" max="100" value="${musicVolume}" data-setting="musicVolume" aria-label="Musikvolym"></div>
         </section>
       </div>
-      <aside>
-        <div class="account-status"><h3>Profilstatus</h3><p>XP och spelgrad sparas lokalt på den här enheten.</p></div>
-      </aside>
     </div>
     <p class="footer">Fältkock · Version 2026-12-23</p>
   </main>`;
@@ -587,15 +581,311 @@ document.querySelector("[data-back]")?.addEventListener("click", () => {
   else window.location.assign("index.html");
 });
 
+const jsonGames = {
+  gk: {
+    "Isolerkärl 18 liter": { file: "isolerkärl18.json", kind: "measurements" },
+    "Tryckkokkittel 35 liter": { file: "tryckkokkittel35.json", kind: "numbered", path: ["delar", "förteckning"] },
+    "Lågtryckspanna 101": { file: "lågtryckspanna101.json", kind: "numbered", path: ["yttre_komponenter", "delar"] },
+    HACCP: { file: "haccp.json", kind: "list", path: ["egenkontroll_och_haccp", "principer"] },
+    Hygien: { file: "hygien.json", kind: "list", path: ["handtvätt", "moment"] }
+  },
+  volunteer: {
+    Gradbeteckningar: { file: "gradbeteckningar.json", kind: "ranks" },
+    Truppstorlekar: { file: "truppstorlekar.json", kind: "pairs" },
+    Lystringsgrader: { file: "lystringsgrader.json", kind: "pairs" }
+  },
+  winter: {
+    "Matsedel och livsmedel i kyla": { file: "matsedel-och-livsmedel-i-kyla.json", kind: "list", path: ["utskicksrapport", "fält"] },
+    "Människan i kyla": { file: "manniskan-i-kyla.json", kind: "enumeration", path: ["punkter"] },
+    Vindkyletabellen: { file: "vindkyletabellen.json", kind: "list", path: ["punkter"] },
+    Flerskiktsprincipen: { file: "flerskiktsprincipen.json", kind: "list", path: ["punkter"] }
+  },
+  homeguard: {
+    Värdegrund: { file: "vardegrund.json", kind: "acronym" }
+  }
+};
+
+const gameImages = {
+  gk: {
+    "Isolerkärl 18 liter": { src: "images/games/isolerkarl-18.png", alt: "Isolerkärl 18 liter med numrerade delar" },
+    "Tryckkokkittel 35 liter": { src: "images/games/tryckkokkittel-35.png", alt: "Isärtagen tryckkokkittel med numrerade delar" },
+    "Lågtryckspanna 101": { src: "images/games/lagtryckspanna-101.png", alt: "Lågtryckspanna 101 med numrerade yttre komponenter" },
+    Hygien: { src: "images/games/handhygien.png", alt: "Områden på handflata och handrygg som missas olika ofta vid handtvätt", credit: "Handtvättsinstruktion: Anna-Karin Wetzig, FSV/GP." }
+  },
+  winter: {
+    "Lågtryckspanna 101 i kyla": { src: "images/games/lagtryckspanna-101.png", alt: "Lågtryckspanna 101 med numrerade yttre komponenter" },
+    "Isolerkärl och isolering av mat": { src: "images/games/isolerkarl-18.png", alt: "Isolerkärl 18 liter med numrerade delar" }
+  }
+};
+
+const rankGameImages = {
+  Menig: "rank-Menig.png",
+  "Menig 1": "rank-Menig-1.png",
+  "Menig 2": "rank-Menig-2.png",
+  "Menig 3": "rank-Menig-3.png",
+  "Menig 4": "rank-Menig-4.png",
+  Vicekorpral: "rank-Vice-korpral.png",
+  Korpral: "rank-Korpral.png",
+  Furir: "rank-Furir.png",
+  Överfurir: "rank-Overfurir.png",
+  Kadett: "rank-Kadett.png",
+  Sergeant: "rank-Sergeant.png",
+  Översergeant: "rank-Oversergeant.png",
+  Fanjunkare: "rank-Fanjunkare.png",
+  Förvaltare: "rank-Forvaltare.png",
+  "Flottiljförvaltare eller regementsförvaltare": "rank-Regementsforvaltare.png"
+};
+
+let jsonGame = null;
+let jsonGameRequest = 0;
+
+function gameImageMarkup(image) {
+  if (!image) return "";
+  const credit = image.credit ? escapeHtml(image.credit) : "";
+  return `<figure class="json-game-figure">
+    <img class="${image.rank ? "json-game-rank-image" : ""}" data-game-image src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}">
+    ${credit ? `<figcaption>${credit}</figcaption>` : ""}
+  </figure>`;
+}
+
+function requireGameText(value) {
+  if (typeof value !== "string" || !value.trim()) throw new Error("Övningsmaterialet innehåller en tom eller ogiltig text.");
+  return value.trim();
+}
+
+function jsonGameEntries(data, config) {
+  const entries = [];
+  const add = (prompt, answer, image) => entries.push({
+    prompt: requireGameText(prompt),
+    answer: requireGameText(answer),
+    image
+  });
+  let value = config.path?.reduce((current, key) => current?.[key], data);
+
+  if (config.kind === "enumeration") {
+    if (!Array.isArray(value) || value.length !== 1) throw new Error("Materialets uppräkning saknas eller är otydlig.");
+    const match = requireGameText(value[0]).match(/\bbland annat (.+)\.$/i);
+    if (!match) throw new Error("Materialets uppräkning kunde inte läsas.");
+    value = match[1].split(/,\s*|\s+samt\s+/);
+  }
+
+  if (config.kind === "list" || config.kind === "enumeration") {
+    if (!Array.isArray(value)) throw new Error("Materialets lista saknas.");
+    value.forEach((item, index) => {
+      const text = requireGameText(item);
+      const source = config.kind === "enumeration" ? "uppräkning" : "lista";
+      add(`Vilket alternativ står som nummer ${index + 1} i materialets ${source}?`, text);
+    });
+  } else if (config.kind === "numbered") {
+    if (!Array.isArray(value)) throw new Error("Materialets delförteckning saknas.");
+    const names = new Set();
+    const numbers = new Set();
+    value.forEach((item) => {
+      const name = requireGameText(item?.namn);
+      if (!Number.isInteger(item.nummer) || names.has(name) || numbers.has(item.nummer)) throw new Error("Delförteckningen innehåller otydliga nummer eller namn.");
+      names.add(name);
+      numbers.add(item.nummer);
+      add(`Vilket nummer har ${name} i materialets förteckning?`, String(item.nummer));
+    });
+  } else if (config.kind === "measurements") {
+    const measurements = [
+      ["Volym", "volym_liter", "liter"],
+      ["Innerbehållarens volym", "innerbehållares_volym_liter", "liter"],
+      ["Vikt", "vikt_kg", "kg"],
+      ["Längd", "längd_cm", "cm"],
+      ["Bredd", "bredd_cm", "cm"],
+      ["Höjd", "höjd_cm", "cm"]
+    ];
+    measurements.forEach(([label, key, unit]) => {
+      const number = data.data?.[key];
+      if (typeof number !== "number" || !Number.isFinite(number) || number <= 0) throw new Error(`Måttet ${label} saknas eller är ogiltigt.`);
+      const answer = number.toLocaleString("sv-SE");
+      add(`Vilket värde anges för ${label.toLocaleLowerCase("sv-SE")} (${unit})?`, answer);
+    });
+  } else if (config.kind === "ranks") {
+    if (!Array.isArray(data.grader_i_bilden)) throw new Error("Materialets gradkategorier saknas.");
+    const names = new Set();
+    data.grader_i_bilden.forEach((group) => {
+      const category = requireGameText(group?.kategori);
+      if (!Array.isArray(group.grader)) throw new Error("Materialets grader saknas.");
+      group.grader.forEach((rank) => {
+        const name = requireGameText(rank);
+        if (names.has(name)) throw new Error("En grad förekommer i flera kategorier.");
+        names.add(name);
+        const image = rankGameImages[name];
+        if (!image) throw new Error(`Bild saknas för graden ${name}.`);
+        add(`Vilken kategori tillhör ${name} enligt materialet?`, category, {
+          src: `images/games/${image}`,
+          alt: `Gradbeteckning för ${name} på fältuniform`,
+          credit: "Fältuniform.",
+          rank: true
+        });
+      });
+    });
+  } else if (config.kind === "pairs") {
+    requireGameText(data.innehåll).split(/\r?\n/).filter((line) => line.trim()).forEach((line) => {
+      const parts = line.split("=");
+      if (parts.length !== 2) throw new Error("Materialets begrepp och beskrivningar är inte tydligt angivna.");
+      const name = requireGameText(parts[0]);
+      const answer = requireGameText(parts[1]);
+      add(`Vad anges för ${name} i materialet?`, answer);
+    });
+  } else if (config.kind === "acronym") {
+    const parts = requireGameText(data.innehåll).split("=");
+    if (parts.length !== 2) throw new Error("Materialets förkortning saknas eller är otydlig.");
+    const letters = Array.from(requireGameText(parts[0]));
+    const words = parts[1].split(",").map(requireGameText);
+    if (letters.length !== words.length || new Set(letters).size !== letters.length) throw new Error("Förkortningen kan inte kopplas entydigt till orden.");
+    letters.forEach((letter, index) => add(`Vad står ${letter} för i ${parts[0].trim()} enligt materialet?`, words[index]));
+  } else {
+    throw new Error("Okänt format för övningsmaterialet.");
+  }
+
+  if (entries.length < 2 || new Set(entries.map((entry) => entry.answer)).size < 2) throw new Error("Materialet innehåller inte tillräckligt många olika svar.");
+  return entries;
+}
+
+function shuffleGameAnswers(items) {
+  const shuffled = [...items];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
+  }
+  return shuffled;
+}
+
+function startJsonGame() {
+  const answers = [...new Set(jsonGame.entries.map((entry) => entry.answer))];
+  jsonGame.questions = jsonGame.entries.map((entry) => ({
+    ...entry,
+    choices: shuffleGameAnswers([entry.answer, ...shuffleGameAnswers(answers.filter((answer) => answer !== entry.answer)).slice(0, 3)])
+  }));
+  jsonGame.question = 0;
+  jsonGame.score = 0;
+  jsonGame.answered = false;
+  jsonGame.attemptId = newCabcdeAttemptId();
+  renderJsonGameQuestion();
+}
+
+function renderJsonGameQuestion() {
+  const question = jsonGame.questions[jsonGame.question];
+  document.querySelector("#mode-progress").textContent = `STEG ${jsonGame.question + 1}/${jsonGame.questions.length}`;
+  document.querySelector("#mode-content").innerHTML = `
+    <h3 class="cabcde-prompt">${escapeHtml(question.prompt)}</h3>
+    ${gameImageMarkup(question.image || jsonGame.image)}
+    <div class="cabcde-answers json-game-answers">
+      ${question.choices.map((choice, index) => `<button class="button secondary small" type="button" data-json-game-answer="${index}">${escapeHtml(choice)}</button>`).join("")}
+    </div>
+    <p class="cabcde-feedback" role="status" aria-live="polite"></p>
+    <div data-json-game-next-container></div>`;
+}
+
+function answerJsonGame(button) {
+  if (jsonGame.answered) return;
+  const question = jsonGame.questions[jsonGame.question];
+  const choiceIndex = Number(button.dataset.jsonGameAnswer);
+  if (!Number.isInteger(choiceIndex) || choiceIndex < 0 || choiceIndex >= question.choices.length) {
+    console.error("Ogiltigt svarsalternativ i övningen.");
+    return;
+  }
+  jsonGame.answered = true;
+  const correct = question.choices[choiceIndex] === question.answer;
+  let earnedXp = 0;
+  if (correct) {
+    jsonGame.score += 1;
+    earnedXp = awardXp(xpPerCorrectAnswer, `json-game:${page}:${jsonGame.title}:${jsonGame.attemptId}:${jsonGame.question}`);
+  }
+  playCabcdeFeedback(correct);
+  document.querySelectorAll("[data-json-game-answer]").forEach((answer) => { answer.disabled = true; });
+  const feedback = document.querySelector("#mode-content .cabcde-feedback");
+  feedback.classList.add(correct ? "is-correct" : "is-incorrect");
+  feedback.textContent = correct ? earnedXp ? `Rätt! +${earnedXp} XP` : "Rätt!" : `Fel. Rätt svar: ${question.answer}`;
+  const last = jsonGame.question === jsonGame.questions.length - 1;
+  document.querySelector("[data-json-game-next-container]").innerHTML = `<button class="button small" type="button" data-json-game-next>${last ? "Visa resultat" : "Nästa"}</button>`;
+  document.querySelector("[data-json-game-next]").focus();
+}
+
+function nextJsonGameQuestion() {
+  if (!jsonGame.answered) return;
+  if (jsonGame.question < jsonGame.questions.length - 1) {
+    jsonGame.question += 1;
+    jsonGame.answered = false;
+    renderJsonGameQuestion();
+    return;
+  }
+  const perfect = jsonGame.score === jsonGame.questions.length;
+  const bonusXp = perfect ? awardXp(perfectRoundBonusXp, `json-game:${page}:${jsonGame.title}:${jsonGame.attemptId}:perfect`) : 0;
+  document.querySelector("#mode-progress").textContent = "KLART";
+  document.querySelector("#mode-content").innerHTML = `
+    <p class="eyebrow">Klart</p>
+    <h3 class="cabcde-prompt">${jsonGame.score} av ${jsonGame.questions.length} rätt</h3>
+    ${bonusXp ? `<p class="cabcde-feedback is-correct">Perfekt runda! +${bonusXp} XP bonus.</p>` : ""}
+    <button class="button small" type="button" data-json-game-start>Spela igen</button>
+    <a class="button small" href="meny.html">Gå tillbaka till menyn</a>`;
+}
+
 document.querySelectorAll("[data-mode]").forEach((button) => {
-  button.addEventListener("click", () => {
+  button.addEventListener("click", async () => {
     const dialog = document.querySelector("#mode-dialog");
-    document.querySelector("#dialog-title").textContent = button.dataset.mode;
+    const title = button.dataset.mode;
+    const config = jsonGames[page]?.[title];
+    const image = gameImages[page]?.[title];
+    const request = ++jsonGameRequest;
+    jsonGame = null;
+    const course = {
+      gk: "DEL 2 · GK FÄLTKOCK",
+      volunteer: "DEL 1 · FRIVILLIGUTBILDNING",
+      winter: "VINTERUTBILDNING",
+      homeguard: "HEMVÄRNETS INTRODUKTIONSUTBILDNING"
+    };
+    document.querySelector("#mode-course").textContent = course[page];
+    document.querySelector("#dialog-title").textContent = title;
+    document.querySelector("#mode-progress").textContent = config ? "LADDAR" : "SAKNAS";
+    document.querySelector("#mode-label").textContent = config ? "Övning · Frågor" : "Övningsmaterial saknas";
+    document.querySelector("#mode-content").innerHTML = config
+      ? "<p>Laddar övningsmaterial...</p>"
+      : `${gameImageMarkup(image)}<p>Det här spelläget väntar på frågor och facit. Inga poäng delas ut innan innehållet är på plats.</p>`;
     dialog.showModal();
+    if (!config) return;
+
+    try {
+      const response = await fetch(config.file, { cache: "no-store" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("Övningsmaterialet är inte ett JSON-objekt.");
+      const entries = jsonGameEntries(data, config);
+      if (request !== jsonGameRequest || !dialog.open) return;
+      jsonGame = { title, entries, image };
+      startJsonGame();
+    } catch (error) {
+      if (request !== jsonGameRequest || !dialog.open) return;
+      console.error(`Kunde inte läsa övningsmaterialet för ${title}.`, error);
+      document.querySelector("#mode-progress").textContent = "FEL";
+      document.querySelector("#mode-content").innerHTML = "<p>Övningsmaterialet kunde inte läsas eller är ofullständigt. Kontrollera JSON-filen och öppna appen via en lokal webbserver.</p>";
+    }
   });
 });
 
 document.querySelector("[data-close]")?.addEventListener("click", () => document.querySelector("#mode-dialog").close());
+document.querySelector("#mode-dialog")?.addEventListener("close", () => {
+  jsonGameRequest += 1;
+  jsonGame = null;
+});
+document.querySelector("#mode-dialog")?.addEventListener("error", (event) => {
+  const image = event.target;
+  if (!(image instanceof HTMLImageElement) || !image.matches("[data-game-image]")) return;
+  console.error(`Kunde inte läsa spelbilden ${image.src}.`);
+  const message = document.createElement("p");
+  message.setAttribute("role", "alert");
+  message.textContent = "Bilden kunde inte läsas.";
+  image.after(message);
+}, true);
+document.querySelector("#mode-dialog")?.addEventListener("click", (event) => {
+  if (!jsonGame || !(event.target instanceof Element)) return;
+  if (event.target.closest("[data-json-game-start]")) startJsonGame();
+  else if (event.target.closest("[data-json-game-answer]")) answerJsonGame(event.target.closest("[data-json-game-answer]"));
+  else if (event.target.closest("[data-json-game-next]")) nextJsonGameQuestion();
+});
 
 let cabcdeQuestion = 0;
 let cabcdeScore = 0;
@@ -669,7 +959,7 @@ document.querySelector("#cabcde-game")?.addEventListener("click", (event) => {
     playCabcdeFeedback(correct);
 
     document.querySelectorAll("[data-cabcde-answer]").forEach((button) => { button.disabled = true; });
-    const feedback = document.querySelector(".cabcde-feedback");
+    const feedback = document.querySelector("#cabcde-game .cabcde-feedback");
     feedback.textContent = correct
       ? earnedXp ? `Rätt. +${earnedXp} XP.` : "Rätt. XP för det här steget är redan intjänad."
       : `Inte riktigt. Rätt svar: ${cabcdeSteps[cabcdeQuestion].meaning}.`;
@@ -804,7 +1094,7 @@ function playCabcdeFeedback(correct) {
 const buttonSoundSelector = "button, a[href], [role=\"button\"], input[type=\"button\"], input[type=\"submit\"], input[type=\"checkbox\"], input[type=\"radio\"], input[type=\"range\"], select, summary";
 
 function isButtonSoundTarget(target, includeLabel = false) {
-  if (!(target instanceof Element) || target.closest("[data-cabcde-answer]")) return false;
+  if (!(target instanceof Element) || target.closest("[data-cabcde-answer], [data-json-game-answer]")) return false;
   return target.closest(buttonSoundSelector) || (includeLabel && target.closest("label")?.control?.matches(buttonSoundSelector));
 }
 
