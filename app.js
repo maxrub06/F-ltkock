@@ -548,6 +548,8 @@ app.innerHTML = `${header()}${(pageContent[page] || homePage)()}`;
 
 const introContinue = document.querySelector("[data-intro-exit]");
 let introTransitionStarted = false;
+const introCall = introContinue ? new Audio("rop.m4a") : null;
+if (introCall) introCall.preload = "auto";
 introContinue?.addEventListener("click", (event) => {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
@@ -572,8 +574,13 @@ function runIntroTransition(destination) {
   const startedAt = Date.now();
   let finished = false;
 
-  // Start audio during the tap so mobile browsers allow the delayed sounds.
-  playIntroSound("unlock");
+  // Started during the tap so mobile browsers allow it. The text below follows the shouts in the recording.
+  if (introCall && storedSettings.sound !== false) {
+    introCall.volume = Math.min(Math.max((Number.isFinite(storedSettings.volume) ? storedSettings.volume : 60) / 100, 0), 1);
+    introCall.muted = introCall.volume === 0;
+    introCall.currentTime = 0;
+    introCall.play().catch(() => {});
+  }
 
   const finish = () => {
     if (finished) return;
@@ -590,16 +597,9 @@ function runIntroTransition(destination) {
     if (Date.now() - startedAt >= 600) finish();
   });
 
-  window.setTimeout(() => curtain.classList.add("is-calling"), 800);
-  window.setTimeout(() => {
-    if (!finished) playIntroSound("ready");
-  }, 900);
-  window.setTimeout(() => {
-    if (finished) return;
-    curtain.classList.add("is-order");
-    playIntroSound("order");
-  }, 1850);
-  window.setTimeout(finish, 3150);
+  window.setTimeout(() => curtain.classList.add("is-calling"), 700);
+  window.setTimeout(() => curtain.classList.add("is-order"), 1750);
+  window.setTimeout(finish, 3200);
 }
 
 function openCurtain() {
@@ -1133,105 +1133,6 @@ function playButtonSound() {
   };
 
   playWhenAudioReady(context, playTone);
-}
-
-function playIntroSound(part) {
-  if (storedSettings.sound === false) return;
-  const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContextConstructor) return;
-
-  const volume = (Number.isFinite(storedSettings.volume) ? storedSettings.volume : 60) / 100;
-  if (volume <= 0) return;
-
-  if (!buttonAudioContext || buttonAudioContext.state === "closed") {
-    buttonAudioContext = new AudioContextConstructor();
-  }
-
-  const context = buttonAudioContext;
-  playWhenAudioReady(context, () => {
-    const now = context.currentTime;
-
-    // A compressor and a short echo make it sound like a parade ground.
-    const output = context.createDynamicsCompressor();
-    output.connect(context.destination);
-    const echo = context.createConvolver();
-    const impulse = context.createBuffer(2, Math.ceil(context.sampleRate * 1.2), context.sampleRate);
-    for (let channel = 0; channel < 2; channel += 1) {
-      const data = impulse.getChannelData(channel);
-      for (let index = 0; index < data.length; index += 1) data[index] = (Math.random() * 2 - 1) * (1 - index / data.length) ** 3;
-    }
-    echo.buffer = impulse;
-    const echoLevel = context.createGain();
-    echoLevel.gain.value = 0.25;
-    echo.connect(echoLevel);
-    echoLevel.connect(output);
-
-    const fade = (source, at, length, level, filter) => {
-      const gain = context.createGain();
-      gain.gain.setValueAtTime(0.001, at);
-      gain.gain.exponentialRampToValueAtTime(level * volume, at + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.001, at + length);
-      if (filter) {
-        source.connect(filter);
-        filter.connect(gain);
-      } else {
-        source.connect(gain);
-      }
-      gain.connect(output);
-      gain.connect(echo);
-      source.start(at);
-      source.stop(at + length + 0.02);
-    };
-
-    const noise = (at, length, level, type, frequency) => {
-      const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * (length + 0.05)), context.sampleRate);
-      const samples = buffer.getChannelData(0);
-      for (let index = 0; index < samples.length; index += 1) samples[index] = Math.random() * 2 - 1;
-      const source = context.createBufferSource();
-      source.buffer = buffer;
-      const filter = context.createBiquadFilter();
-      filter.type = type;
-      filter.frequency.value = frequency;
-      fade(source, at, length, level, filter);
-    };
-
-    const boom = (at, level) => {
-      const drum = context.createOscillator();
-      drum.frequency.setValueAtTime(150, at);
-      drum.frequency.exponentialRampToValueAtTime(40, at + 0.5);
-      fade(drum, at, 0.7, level);
-      noise(at, 0.18, level * 0.6, "lowpass", 900);
-    };
-
-    // A field snare: a short drum head tone plus the rattle of the snare wires.
-    const snare = (at, strength) => {
-      const head = context.createOscillator();
-      head.type = "triangle";
-      head.frequency.setValueAtTime(240, at);
-      head.frequency.exponentialRampToValueAtTime(170, at + 0.05);
-      fade(head, at, 0.08, strength * 0.8);
-      noise(at, 0.09, strength, "highpass", 1800);
-    };
-
-    if (part === "ready") {
-      // A tight, growing roll followed by three accented flams leading into the command.
-      for (let hit = 0; hit < 20; hit += 1) {
-        snare(now + hit * 0.028, 0.2 + hit * 0.025);
-      }
-      [0.62, 0.73, 0.84].forEach((time) => {
-        snare(now + time - 0.022, 0.4);
-        snare(now + time, 1);
-      });
-    } else if (part === "order") {
-      // One heavy military drum hit; the higher layer keeps it audible on phone speakers.
-      boom(now, 1);
-      const body = context.createOscillator();
-      body.type = "triangle";
-      body.frequency.setValueAtTime(220, now);
-      body.frequency.exponentialRampToValueAtTime(90, now + 0.2);
-      fade(body, now, 0.5, 0.8);
-    }
-  });
 }
 
 function playCabcdeFeedback(correct) {
