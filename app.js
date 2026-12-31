@@ -335,10 +335,10 @@ function header() {
   }
   return `<header class="site-header">
     ${page === "menu" ? "" : '<button class="icon-button" type="button" data-back aria-label="Gå tillbaka">‹</button>'}
-    ${page === "menu" ? '<div class="brand">' : '<a class="brand" href="index.html" aria-label="Till startsidan">'}
+    <div class="brand">
       <span class="brand-kicker">${current.kicker}</span>
       <strong>${current.title}</strong>
-    ${page === "menu" ? "</div>" : "</a>"}
+    </div>
     <nav class="header-actions" aria-label="Huvudmeny">
       ${page === "menu" ? '<a class="home-button" href="inställningar.html" aria-label="Inställningar">⚙</a>' : '<a class="home-button" href="meny.html" aria-label="Utbildningsmeny">⌂</a><a class="header-link" href="inställningar.html">Inställningar</a>'}
     </nav>
