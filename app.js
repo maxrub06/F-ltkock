@@ -1006,6 +1006,25 @@ document.querySelectorAll("[data-setting]").forEach((control) => {
 });
 
 let buttonAudioContext;
+let buttonAudioResumePromise;
+
+function playWhenAudioReady(context, play) {
+  if (context.state === "running") {
+    play();
+    return;
+  }
+  if (context.state === "closed") return;
+
+  if (!buttonAudioResumePromise) {
+    buttonAudioResumePromise = context.resume().finally(() => {
+      buttonAudioResumePromise = null;
+    });
+  }
+
+  buttonAudioResumePromise.then(() => {
+    if (context.state === "running") play();
+  }).catch(() => {});
+}
 
 function playButtonSound() {
   if (storedSettings.sound === false) return;
@@ -1036,13 +1055,7 @@ function playButtonSound() {
     oscillator.stop(start + 0.06);
   };
 
-  const playWhenRunning = () => {
-    if (context.state === "running") playTone();
-    else if (context.state !== "closed") context.addEventListener("statechange", playWhenRunning, { once: true });
-  };
-
-  if (context.state === "running") playTone();
-  else context.resume().then(playWhenRunning).catch(() => {});
+  playWhenAudioReady(context, playTone);
 }
 
 function playCabcdeFeedback(correct) {
@@ -1077,13 +1090,7 @@ function playCabcdeFeedback(correct) {
     });
   };
 
-  const playWhenRunning = () => {
-    if (context.state === "running") playTones();
-    else if (context.state !== "closed") context.addEventListener("statechange", playWhenRunning, { once: true });
-  };
-
-  if (context.state === "running") playTones();
-  else context.resume().then(playWhenRunning).catch(() => {});
+  playWhenAudioReady(context, playTones);
 }
 
 const buttonSoundSelector = "button, a[href], [role=\"button\"], input[type=\"button\"], input[type=\"submit\"], input[type=\"checkbox\"], input[type=\"radio\"], input[type=\"range\"], select, summary";
